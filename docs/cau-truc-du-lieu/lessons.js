@@ -157,7 +157,7 @@ const lessons = [
   {
     id: "du-an",
     title: "Thực hành và dự án cuối khóa",
-    intro: "Xây chương trình console quản lý tác vụ. Tác vụ có mã duy nhất và mức ưu tiên từ 1 đến 3. Số nhỏ được xử lý trước, cùng mức ưu tiên thì xử lý theo thứ tự đến.",
+    intro: "Luyện ghép cấu trúc bằng một chương trình quản lý tác vụ nhỏ, rồi áp dụng cách tổ chức mã để ghép dự án THPT. Tác vụ có mã duy nhất, mức ưu tiên từ 1 đến 3. Số nhỏ được xử lý trước, cùng mức thì theo thứ tự đến.",
     concepts: [
       "Dùng queue cho từng mức nếu số mức cố định ít. Dùng priority queue với khóa ghép (mức, thứ tự đến) khi muốn một hàng đợi chung.",
       "Dùng map tra cứu mã và trạng thái. Chốt quy tắc với mã trùng, hủy tác vụ và hàng đợi rỗng trước khi viết code.",

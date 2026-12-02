@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trang tổng hợp khóa học</title>
   <script>
-    location.replace(location.hash
-      ? "cau-truc-du-lieu/index.html" + location.hash
-      : "../index.html");
+    const target = location.hash ? "cau-truc-du-lieu/index.html" : "../index.html";
+    location.replace(target + location.search + location.hash);
   </script>
 </head>
 <body>

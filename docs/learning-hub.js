@@ -7,5 +7,5 @@ const previousCourseAnchors = [
 ];
 
 if (previousCourseAnchors.includes(location.hash)) {
-  location.replace("docs/cau-truc-du-lieu/index.html" + location.hash);
+  location.replace(courseLink("docs/cau-truc-du-lieu/index.html" + location.hash));
 }

@@ -8,9 +8,12 @@
   <title>Lập trình căn bản và Cấu trúc dữ liệu · Trang tổng hợp</title>
   <link rel="stylesheet" href="docs/cau-truc-du-lieu/course.css">
   <link rel="stylesheet" href="docs/learning-hub.css">
+  <link rel="stylesheet" href="docs/language.css">
+  <script defer src="docs/language.js"></script>
+  <script defer src="docs/site-locales.js"></script>
   <script defer src="docs/learning-hub.js"></script>
 </head>
-<body class="hub" id="top">
+<body class="hub" id="top" data-english-title="Programming Foundations and Data Structures · Course Hub">
   <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
   <header class="site-header">
     <div class="wrap header-content">
@@ -18,15 +21,17 @@
       <nav aria-label="Điều hướng chính">
         <a href="#khoa-hoc">Khóa học</a>
         <a href="#thuc-hanh">Thực hành</a>
+        <a href="du-an-thpt.html">Dự án</a>
         <a href="#tai-lieu">Tài liệu</a>
       </nav>
+      <div data-language-switch></div>
     </div>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="page-title">
       <div>
         <p class="eyebrow">Lộ trình tự học</p>
-        <h1 id="page-title">Lập trình căn bản <span>và cấu trúc dữ liệu</span></h1>
+        <h1 id="page-title"><span class="hub-title-line" data-course-copy="vi" lang="vi">Lập trình căn bản <em>và cấu trúc dữ liệu</em></span><span class="hub-title-line" data-course-copy="en" lang="en">Programming foundations <em>and data structures</em></span></h1>
         <p class="hero-description">Viết chương trình đầu tiên, luyện phân tích và kiểm thử, rồi học cách tổ chức dữ liệu cho các bài toán tìm kiếm, xử lý tác vụ và tìm đường.</p>
         <div class="hero-actions">
           <a class="button primary" href="docs/lap-trinh-can-ban/lessons/lesson-01-foundations-environment.html">Bắt đầu bài đầu tiên</a>
@@ -99,7 +104,7 @@
               <li><a href="docs/cau-truc-du-lieu/index.html#sort-search">Sắp xếp và tìm kiếm</a></li>
               <li><a href="docs/cau-truc-du-lieu/index.html#du-an">Thực hành và dự án cuối khóa</a></li>
             </ol>
-            <p class="hub-bridge"><strong>Bài chuyển tiếp</strong><br>Ôn <a href="docs/lap-trinh-can-ban/lessons/lesson-06-arrays-strings.html">Mảng và chuỗi</a>, rồi so sánh cách chèn trong <a href="docs/cau-truc-du-lieu/index.html#array-list">mảng và danh sách liên kết</a>.</p>
+            <p class="hub-bridge"><strong>Bài chuyển tiếp</strong><br><a href="docs/lap-trinh-can-ban/lessons/lesson-06-arrays-strings.html">Ôn mảng và chuỗi trước khi học danh sách liên kết.</a></p>
           </article>
         </div>
       </div>
@@ -112,14 +117,14 @@
       </div>
       <div class="hub-practice-grid">
         <article><h3>Luyện từng kỹ năng</h3><p>Chọn bài theo độ khó, từ nhập xuất và vòng lặp đến mảng và chuỗi.</p><a href="docs/lap-trinh-can-ban/lessons/lesson-11-practice-bank.html">Mở ngân hàng bài tập</a></article>
-        <article><h3>Quản lý sinh viên</h3><p>Chia chương trình thành các hàm để thêm, tìm và thống kê hồ sơ sinh viên.</p><a href="docs/lap-trinh-can-ban/lessons/lesson-12-final-project-student-management.html">Xem dự án căn bản</a></article>
-        <article><h3>Xếp lịch tác vụ</h3><p>Ghép hàng đợi ưu tiên với bảng băm để xử lý, hủy và tra cứu tác vụ.</p><a href="docs/cau-truc-du-lieu/index.html#du-an">Xem dự án cấu trúc dữ liệu</a></article>
+        <article><h3>Quản lý học sinh THPT</h3><p>Xây từng chức năng qua 21 mốc, từ nhập hồ sơ đến hoàn tác, báo cáo và tìm đường trong trường.</p><a href="du-an-thpt.html">Mở dự án xuyên suốt</a></article>
+        <article><h3>Xếp lịch tác vụ</h3><p>Ghép hàng đợi ưu tiên với bảng băm để xử lý, hủy và tra cứu tác vụ.</p><a href="docs/cau-truc-du-lieu/index.html#du-an">Xem bài thực hành xếp lịch</a></article>
       </div>
     </section>
   </main>
   <footer class="site-footer" id="tai-lieu">
     <div class="wrap footer-content">
-      <div><h2>Tài liệu khóa học</h2><p>Đọc bản PDF hoặc tải slide để học cùng các bài trên website.</p></div>
+      <div><h2>Tài liệu khóa học</h2><p>Bản PDF và slide gốc bằng tiếng Việt.</p></div>
       <div>
         <a href="docs/lap-trinh-can-ban/course.pdf">PDF Lập trình căn bản</a>
         <a href="docs/Laptrinhcanban.pptx" download>Slide Lập trình căn bản</a>

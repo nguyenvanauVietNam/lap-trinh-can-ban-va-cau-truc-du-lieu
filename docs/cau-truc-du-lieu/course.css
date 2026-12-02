@@ -35,9 +35,11 @@ p { margin-bottom: 1rem; }
 .site-header nav a:hover, .lesson-nav a:hover { text-decoration: underline; }
 .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 6rem); padding-block: clamp(3rem, 8vw, 6.5rem); }
 .eyebrow { font: 700 .875rem/1.5 var(--mono); letter-spacing: .045em; text-transform: uppercase; color: var(--green); margin-bottom: .8rem; }
-.eyebrow span { display: inline-block; background: #427f69; border-radius: 50%; width: .6rem; height: .6rem; margin-right: .35rem; }
+.eyebrow > span:empty:not([data-course-copy]) { display: inline-block; background: #427f69; border-radius: 50%; width: .6rem; height: .6rem; margin-right: .35rem; }
 h1 { font-size: clamp(3.1rem, 8vw, 7rem); line-height: 1.04; letter-spacing: -.075em; margin-bottom: 1.25rem; }
 h1 span { color: #3c866d; }
+h1 .course-title-line { color: var(--ink); }
+h1 .course-title-line[lang="en"] { font-size: .86em; }
 .hero-description, .section-intro > p { color: var(--muted); max-width: 35rem; }
 .hero-description { font-size: 1.15rem; }
 .hero-actions, .lab-actions, .language-list { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }

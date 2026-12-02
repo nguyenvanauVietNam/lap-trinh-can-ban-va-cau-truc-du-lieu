@@ -7,7 +7,7 @@ function element(tag, className, content) {
   return node;
 }
 
-function makeDiagram(diagram) {
+function makeDiagram(diagram, english) {
   const figure = element("figure", "diagram");
   const body = element("div", "diagram-body");
   body.setAttribute("aria-hidden", "true");
@@ -35,32 +35,40 @@ function makeDiagram(diagram) {
       body.append(node);
     });
   } else {
-    for (const [label, ...values] of diagram.rows) {
+    for (const [index, [label, ...values]] of diagram.rows.entries()) {
+      const [englishLabel, ...englishValues] = english.rows[index];
       const row = element("div", "diagram-row");
-      row.append(element("span", "diagram-label", label));
-      for (const value of values) {
+      row.append(setCourseText(element("span", "diagram-label"), label, englishLabel));
+      for (const [position, value] of values.entries()) {
         const highlighted = value.startsWith("*");
         const style = highlighted ? "diagram-node emphasis" : "diagram-node";
-        row.append(element("span", value === "→" ? "diagram-link" : style, highlighted ? value.slice(1) : value));
+        row.append(setCourseText(element("span", value === "→" ? "diagram-link" : style),
+          value.replace(/^\*/, ""), englishValues[position].replace(/^\*/, "")));
       }
       body.append(row);
     }
   }
-  const caption = element("figcaption", "", diagram.caption);
+  const caption = setCourseText(element("figcaption"), diagram.caption, english.caption);
   if (diagram.rows) {
-    caption.append(element("span", "sr-only", " " + diagram.rows.map(([label, ...values]) =>
-      label + " " + values.map(value => value.replace(/^\*/, "")).join(" ") + ".").join(" ")));
+    const describeRows = rows => " " + rows.map(([label, ...values]) =>
+      label + " " + values.map(value => value.replace(/^\*/, "")).join(" ") + ".").join(" ");
+    caption.append(setCourseText(element("span", "sr-only"), describeRows(diagram.rows), describeRows(english.rows)));
   }
   figure.append(body, caption);
   return figure;
 }
 
-function makeCodeBox(key, title) {
+function makeCodeBox(key, title, englishTitle) {
   const box = element("div", "code-box");
   const top = element("div", "code-top");
   const tablist = element("div", "code-tabs");
   tablist.setAttribute("role", "tablist");
-  tablist.setAttribute("aria-label", "Ngôn ngữ cho ví dụ " + title);
+  function labelTabs() {
+    tablist.setAttribute("aria-label", courseLanguage === "en" ? "Programming languages for " + englishTitle :
+      courseLanguage === "both" ? "Ngôn ngữ lập trình / Programming languages" : "Ngôn ngữ cho ví dụ " + title);
+  }
+  labelTabs();
+  document.addEventListener("course-language-change", labelTabs);
   const status = element("p", "copy-status");
   status.setAttribute("role", "status");
   const code = element("code");
@@ -111,19 +119,20 @@ function makeCodeBox(key, title) {
     tabs[next].focus();
   });
 
-  const copy = element("button", "copy", "Sao chép mã");
+  const copy = setCourseText(element("button", "copy"), "Sao chép mã", "Copy code");
   copy.type = "button";
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      status.textContent = "Đã sao chép mã.";
+      setCourseText(status, "Đã sao chép mã.", "Code copied.");
     } catch {
       const range = document.createRange();
       range.selectNodeContents(code);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = "Đã chọn mã. Nhấn Ctrl+C hoặc ⌘C để sao chép.";
+      setCourseText(status, "Đã chọn mã. Nhấn Ctrl+C hoặc ⌘C để sao chép.",
+        "Code selected. Press Ctrl+C or ⌘C to copy.");
     }
   });
   tablist.append(...tabs);
@@ -133,7 +142,8 @@ function makeCodeBox(key, title) {
   return box;
 }
 
-function makeExample(example) {
+function makeExample(example, english) {
+  const [title, description, input] = english;
   const section = element("section", "example");
   const sample = element("dl", "sample");
   const output = element("dd");
@@ -141,22 +151,25 @@ function makeExample(example) {
     if (index > 0) output.append(element("br"));
     output.append(element("code", "", line));
   }
-  sample.append(element("dt", "", "Dữ liệu mẫu"), element("dd", "", example.input),
-    element("dt", "", "Kết quả"), output);
-  section.append(element("h3", "", example.title), element("p", "", example.description),
-    sample, makeCodeBox(example.key, example.title));
+  sample.append(setCourseText(element("dt"), "Dữ liệu mẫu", "Sample input"),
+    setCourseText(element("dd"), example.input, input),
+    setCourseText(element("dt"), "Kết quả", "Output"), output);
+  section.append(setCourseText(element("h3"), example.title, title),
+    setCourseText(element("p"), example.description, description), sample, makeCodeBox(example.key, example.title, title));
   return section;
 }
 
-function makeExercises(exercises) {
+function makeExercises(exercises, english) {
   const section = element("section", "exercise-list");
-  section.append(element("h3", "", "Bài tập nâng cao"));
-  for (const exercise of exercises) {
+  section.append(setCourseText(element("h3"), "Bài tập nâng cao", "Advanced exercises"));
+  for (const [index, exercise] of exercises.entries()) {
+    const [title, task, hintText, check] = english[index];
     const item = element("article", "exercise");
     const hint = element("details");
-    hint.append(element("summary", "", "Mở gợi ý và ca kiểm thử"), element("p", "", exercise.hint),
-      element("p", "", "Kiểm thử: " + exercise.check));
-    item.append(element("h4", "", exercise.title), element("p", "", exercise.task), hint);
+    hint.append(setCourseText(element("summary"), "Mở gợi ý và ca kiểm thử", "Show hint and test case"),
+      setCourseText(element("p"), exercise.hint, hintText),
+      setCourseText(element("p"), "Kiểm thử · " + exercise.check, "Test case · " + check));
+    item.append(setCourseText(element("h4"), exercise.title, title), setCourseText(element("p"), exercise.task, task), hint);
     section.append(item);
   }
   return section;
@@ -164,25 +177,26 @@ function makeExercises(exercises) {
 
 const lessonList = document.querySelector("#lesson-list");
 for (const [index, lesson] of lessons.entries()) {
+  const english = structureEnglish[lesson.id];
   const article = element("article", "lesson");
   article.id = lesson.id;
-  const title = element("h2", "lesson-title", lesson.title);
+  const title = setCourseText(element("h2", "lesson-title"), lesson.title, english.title);
   title.id = lesson.id + "-title";
   article.setAttribute("aria-labelledby", title.id);
   const concepts = element("ul", "concepts");
-  concepts.append(...lesson.concepts.map(point => element("li", "", point)));
-  const [firstExample, ...remainingExamples] = lesson.examples;
-  article.append(element("p", "eyebrow", "Mô-đun " + (index + 1)), title,
-    element("p", "lesson-intro", lesson.intro), concepts, makeDiagram(lesson.diagram),
-    makeExample(firstExample), renderLessonPractice(lesson.id, structurePractice[lesson.id]),
-    ...remainingExamples.map(makeExample), makeExercises(lesson.exercises));
+  concepts.append(...lesson.concepts.map((point, position) => setCourseText(element("li"), point, english.concepts[position])));
+  const [firstExample, ...remainingExamples] = lesson.examples.map((example, position) => makeExample(example, english.examples[position]));
+  article.append(setCourseText(element("p", "eyebrow"), "Mô-đun " + (index + 1), "Module " + (index + 1)), title,
+    setCourseText(element("p", "lesson-intro"), lesson.intro, english.intro), concepts, makeDiagram(lesson.diagram, english.diagram),
+    firstExample, renderLessonPractice(lesson.id, structurePractice[lesson.id], practiceEnglish[lesson.id]),
+    projectStep(lesson.id), ...remainingExamples, makeExercises(lesson.exercises, english.exercises));
   lessonList.append(article);
 }
 
 // A bookmark can target a lesson inserted after the document was parsed.
 if (location.hash) {
   const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches(".lesson, .lesson-workshop")) target.scrollIntoView();
+  if (target?.matches(".lesson, .lesson-workshop, .project-step")) target.scrollIntoView();
 }
 
 const labBlocks = document.querySelector("#lab-blocks");
@@ -197,16 +211,19 @@ const capacity = 6;
 let mode = "stack";
 let values = [...startingValues];
 let nextValue = 0;
+let labMessage = ["Ô viền đậm là phần tử kế tiếp.", "The highlighted cell is next."];
 
-function updateLab(message) {
+function updateLab(message = labMessage) {
+  labMessage = message;
   const isStack = mode === "stack";
   const nextIndex = isStack ? values.length - 1 : 0;
-  labRule.textContent = isStack ? "LIFO · Vào sau, ra trước" : "FIFO · Vào trước, ra trước";
+  setCourseText(labRule, isStack ? "LIFO · Vào sau, ra trước" : "FIFO · Vào trước, ra trước",
+    isStack ? "LIFO · Last in, first out" : "FIFO · First in, first out");
   labBlocks.replaceChildren(...values.map((value, index) => {
     const current = index === nextIndex;
     const block = element("span", current ? "data-block current" : "data-block", value);
     block.setAttribute("role", "listitem");
-    if (current) block.setAttribute("aria-label", value + ", lấy ra kế tiếp");
+    if (current) block.setAttribute("aria-label", value + (courseLanguage === "en" ? ", next out" : ", lấy ra kế tiếp"));
     return block;
   }));
   for (const control of modes) control.setAttribute("aria-pressed", String(control.dataset.mode === mode));
@@ -214,7 +231,8 @@ function updateLab(message) {
   removeButton.disabled = values.length === 0;
   const state = values.length === 0 ? " Cấu trúc đang rỗng."
     : " Phần tử lấy ra kế tiếp là " + values[nextIndex] + ".";
-  labStatus.textContent = message + state;
+  const englishState = values.length === 0 ? " The structure is empty." : " The next item is " + values[nextIndex] + ".";
+  setCourseText(labStatus, message[0] + state, message[1] + englishState);
 }
 
 function resetLab(message) {
@@ -227,17 +245,18 @@ for (const control of modes) {
   control.addEventListener("click", () => {
     if (control.dataset.mode === mode) return;
     mode = control.dataset.mode;
-    resetLab(mode === "stack" ? "Đã chuyển sang Stack." : "Đã chuyển sang Queue.");
+    resetLab(mode === "stack" ? ["Đã chuyển sang Stack.", "Switched to Stack."] : ["Đã chuyển sang Queue.", "Switched to Queue."]);
   });
 }
 addButton.addEventListener("click", () => {
   const value = incomingValues[nextValue++ % incomingValues.length];
   values.push(value);
-  updateLab("Đã thêm " + value + ".");
+  updateLab(["Đã thêm " + value + ".", "Added " + value + "."]);
 });
 removeButton.addEventListener("click", () => {
   const value = mode === "stack" ? values.pop() : values.shift();
-  updateLab("Đã lấy " + value + ".");
+  updateLab(["Đã lấy " + value + ".", "Removed " + value + "."]);
 });
-document.querySelector("#lab-reset").addEventListener("click", () => resetLab("Đã đặt lại."));
-updateLab("Ô viền đậm là phần tử kế tiếp.");
+document.querySelector("#lab-reset").addEventListener("click", () => resetLab(["Đã đặt lại.", "Reset."]));
+document.addEventListener("course-language-change", () => updateLab());
+updateLab();

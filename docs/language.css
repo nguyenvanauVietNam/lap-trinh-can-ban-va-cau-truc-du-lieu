@@ -1,0 +1,23 @@
+html:not(:is([data-course-language="en"], [data-course-language="both"])) [data-course-copy="en"] { display: none !important; }
+html[data-course-language="en"] [data-course-copy="vi"] { display: none !important; }
+.language-switch { display: none; gap: .25rem; flex-wrap: wrap; margin: .35rem 0; }
+html[data-course-language] .language-switch { display: flex; }
+.language-switch button { font: 650 .88rem/1.35 system-ui, sans-serif; padding: .32rem .55rem; border: 1px solid #86a79a; background: #fff; color: #174d3e; border-radius: .35rem; }
+.language-switch button[aria-pressed="true"] { background: #165b47; color: white; border-color: #165b47; }
+.language-switch button:focus-visible { outline: 2px solid #7854a9; outline-offset: 2px; }
+html[data-course-language="both"] :is(button, a, summary, figcaption, legend, .eyebrow) > [data-course-copy="en"]::before { content: " · "; }
+html[data-course-language="both"] :is(h1, h2, h3, h4, p, dd) > [data-course-copy="en"] { display: block; }
+html[data-course-language="both"] :is(.workshop-choice > span, .workshop-step, .workshop-branches li, .workshop-chart li > span:first-child, .project-roadmap strong, .project-roadmap small, .project-contract li, .project-table th) > [data-course-copy="en"] { display: block; }
+html[data-course-language="both"] :is(.concepts li, .sample dt, .diagram-label, .diagram-node) > [data-course-copy="en"] { display: block; }
+.sample dd > [data-course-copy] { white-space: pre-line; }
+.lesson-edition + .lesson-edition { border-top: 1px solid #d9e3ee; margin-top: 1rem; }
+html[data-course-language="en"] .lesson-edition + .lesson-edition { border-top: 0; margin-top: 0; }
+.site-header .header-content:has(.language-switch) { flex-wrap: wrap; padding-block: .5rem; }
+.topbar:has(.language-switch) { flex-wrap: wrap; }
+html[data-course-language="both"] :is(.hub-map-stage strong, .hub-map-stage small, .pills .pill, .save-state) > [data-course-copy="en"] { display: block; }
+@media (max-width: 38rem) {
+  .language-switch { max-width: 100%; }
+}
+@media print {
+  html[data-course-language] .language-switch { display: none; }
+}

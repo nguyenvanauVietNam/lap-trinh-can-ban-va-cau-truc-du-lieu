@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý học sinh THPT · High School Student Manager</title>
+  <link rel="stylesheet" href="docs/cau-truc-du-lieu/course.css">
+  <link rel="stylesheet" href="docs/language.css">
+  <link rel="stylesheet" href="docs/project.css">
+  <script defer src="docs/language.js"></script>
+  <script defer src="docs/project-data.js"></script>
+  <script defer src="docs/project.js" data-project-page="du-an-thpt.html"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span data-course-copy="vi" lang="vi">Bỏ qua điều hướng</span><span data-course-copy="en" lang="en">Skip navigation</span></a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">[ ]</span><span data-course-copy="vi" lang="vi">Trang tổng hợp</span><span data-course-copy="en" lang="en">Course hub</span></a>
+      <nav aria-label="Dự án / Project">
+        <a href="#moc-thuc-hanh"><span data-course-copy="vi" lang="vi">Các mốc</span><span data-course-copy="en" lang="en">Milestones</span></a>
+        <a href="#ban-giao"><span data-course-copy="vi" lang="vi">Bàn giao</span><span data-course-copy="en" lang="en">Hand-off</span></a>
+      </nav>
+      <div data-language-switch></div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="project-intro" aria-labelledby="project-title">
+      <p class="eyebrow"><span data-course-copy="vi" lang="vi">Dự án xuyên suốt hai khóa</span><span data-course-copy="en" lang="en">Project across both courses</span></p>
+      <h1 id="project-title" class="project-title"><span data-course-copy="vi" lang="vi">Quản lý học sinh THPT</span><span data-course-copy="en" lang="en">High School Student Manager</span></h1>
+      <p class="hero-description"><span data-course-copy="vi" lang="vi">Dùng một dự án console xuyên suốt 21 mốc. Chọn C/C++, C#, Java hoặc Python làm ngôn ngữ chính. Mỗi mốc thêm một phần nhỏ và chạy lại các ca cũ. Cuối khóa, ghép các chức năng vào cùng menu.</span><span data-course-copy="en" lang="en">Build one console project across 21 milestones. Choose C/C++, C#, Java or Python as your primary language. Add one small feature at each milestone and rerun previous tests. At the end, connect the features through a single menu.</span></p>
+      <div class="project-roadmap">
+        <a href="#giai-doan-1">
+          <strong><span data-course-copy="vi" lang="vi">Giai đoạn 1 · 13 mốc căn bản</span><span data-course-copy="en" lang="en">Stage 1 · 13 foundations milestones</span></strong>
+          <small><span data-course-copy="vi" lang="vi">Nhập hồ sơ, thống kê điểm, kiểm thử và đóng gói bản console.</span><span data-course-copy="en" lang="en">Read records, report scores, test and package a console release.</span></small>
+        </a>
+        <a href="#giai-doan-2">
+          <strong><span data-course-copy="vi" lang="vi">Giai đoạn 2 · 8 mốc nâng cấp</span><span data-course-copy="en" lang="en">Stage 2 · 8 data structures milestones</span></strong>
+          <small><span data-course-copy="vi" lang="vi">Tra cứu theo mã, hoàn tác, xếp hạng và tìm đường trong trường.</span><span data-course-copy="en" lang="en">Add fast ID lookup, undo, rankings and campus routing.</span></small>
+        </a>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="spec-title">
+      <h2 id="spec-title"><span data-course-copy="vi" lang="vi">Quy tắc và dữ liệu mẫu</span><span data-course-copy="en" lang="en">Rules and sample data</span></h2>
+      <ul class="project-contract">
+        <li><span data-course-copy="vi" lang="vi">Mã học sinh là duy nhất. Bỏ khoảng trắng hai đầu và chuyển mã sang chữ hoa trước khi tra cứu. Lớp học bắt đầu bằng khối 10, 11 hoặc 12 và có ký hiệu lớp, ví dụ 10A1.</span><span data-course-copy="en" lang="en">Each student ID is unique. Trim and uppercase IDs before lookup. A class code starts with grade 10, 11 or 12 and includes a class suffix, for example 10A1.</span></li>
+        <li><span data-course-copy="vi" lang="vi">Giữ nguyên khoảng trắng trong họ tên. Điểm phải là số hữu hạn từ 0 đến 10. Hồ sơ chưa có điểm hiển thị NO SCORE và được đưa ra ngoài bảng xếp hạng.</span><span data-course-copy="en" lang="en">Preserve spaces inside names. Scores must be finite numbers between 0 and 10. Students with no scores show NO SCORE and are excluded from rankings.</span></li>
+        <li><span data-course-copy="vi" lang="vi">Tính trung bình từ các điểm đã nhập. Dùng kết quả chưa làm tròn để xếp hạng, phá hòa bằng mã tăng dần và chỉ làm tròn khi hiển thị.</span><span data-course-copy="en" lang="en">Average recorded scores only. Rank on the unrounded result, break ties by ascending ID, and round only for display.</span></li>
+        <li><span data-course-copy="vi" lang="vi">Chỉ số điểm bắt đầu từ 0. Yêu cầu chỉnh sửa ghi mã học sinh, chỉ số điểm và điểm mới. Khi duyệt, lấy yêu cầu cũ nhất và kiểm tra lại dữ liệu. Chỉ lần chỉnh sửa thành công mới vào lịch sử hoàn tác.</span><span data-course-copy="en" lang="en">Score indices start at 0. A correction request stores the student ID, score index and proposed score. Review takes the oldest request and validates it again. Only successful updates are added to the undo history.</span></li>
+      </ul>
+      <div class="project-table-wrap">
+        <table class="project-table">
+          <caption><span data-course-copy="vi" lang="vi">Hồ sơ giả lập dùng để kiểm thử</span><span data-course-copy="en" lang="en">Fictional records for testing</span></caption>
+          <thead><tr>
+            <th scope="col"><span data-course-copy="vi" lang="vi">Mã</span><span data-course-copy="en" lang="en">ID</span></th>
+            <th scope="col"><span data-course-copy="vi" lang="vi">Họ tên</span><span data-course-copy="en" lang="en">Full name</span></th>
+            <th scope="col"><span data-course-copy="vi" lang="vi">Lớp</span><span data-course-copy="en" lang="en">Class</span></th>
+            <th scope="col"><span data-course-copy="vi" lang="vi">Điểm</span><span data-course-copy="en" lang="en">Scores</span></th>
+            <th scope="col"><span data-course-copy="vi" lang="vi">Trung bình</span><span data-course-copy="en" lang="en">Average</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">HS01</th><td>Nguyen An</td><td>10A1</td><td>8, 9</td><td>8.5</td></tr>
+            <tr><th scope="row">HS02</th><td>Tran Binh</td><td>10A1</td><td>5, 7</td><td>6.0</td></tr>
+            <tr><th scope="row">HS03</th><td>Le Chi</td><td>11A2</td><td>9, 9</td><td>9.0</td></tr>
+            <tr><th scope="row">HS04</th><td>Pham Dung</td><td>12A1</td><td>—</td><td>NO SCORE</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="project-section" aria-labelledby="visual-title">
+      <h2 id="visual-title"><span data-course-copy="vi" lang="vi">Từ hồ sơ đến báo cáo</span><span data-course-copy="en" lang="en">From student records to reports</span></h2>
+      <div class="project-visuals">
+        <figure class="project-visual">
+          <figcaption><strong><span data-course-copy="vi" lang="vi">Lưu đồ thêm học sinh</span><span data-course-copy="en" lang="en">Add-student flow</span></strong></figcaption>
+          <ol class="project-flow">
+            <li><span data-course-copy="vi" lang="vi">Đọc và chuẩn hóa mã</span><span data-course-copy="en" lang="en">Read and normalize the ID</span></li>
+            <li class="project-decision"><span data-course-copy="vi" lang="vi">Dữ liệu hợp lệ và mã chưa tồn tại?</span><span data-course-copy="en" lang="en">Valid record and new ID?</span>
+              <ul><li><span data-course-copy="vi" lang="vi">Có · Lưu hồ sơ và cập nhật chỉ mục</span><span data-course-copy="en" lang="en">Yes · Save the record and update the index</span></li>
+                <li><span data-course-copy="vi" lang="vi">Không · Báo lỗi, giữ dữ liệu cũ</span><span data-course-copy="en" lang="en">No · Report the error and keep existing data</span></li></ul>
+            </li>
+          </ol>
+        </figure>
+        <figure class="project-visual">
+          <figcaption><strong><span data-course-copy="vi" lang="vi">Điểm trung bình của dữ liệu mẫu · thang 10</span><span data-course-copy="en" lang="en">Sample averages · out of 10</span></strong></figcaption>
+          <ul class="project-score-chart">
+            <li><span>HS03</span><meter min="0" max="10" value="9" aria-label="HS03 · 9/10">9/10</meter><strong>9.0</strong></li>
+            <li><span>HS01</span><meter min="0" max="10" value="8.5" aria-label="HS01 · 8.5/10">8.5/10</meter><strong>8.5</strong></li>
+            <li><span>HS02</span><meter min="0" max="10" value="6" aria-label="HS02 · 6/10">6/10</meter><strong>6.0</strong></li>
+          </ul>
+          <p><span data-course-copy="vi" lang="vi">HS04 chưa có điểm nên không xếp hạng.</span><span data-course-copy="en" lang="en">HS04 has no scores and is excluded from the ranking.</span></p>
+        </figure>
+      </div>
+    </section>
+    <section class="project-section" id="moc-thuc-hanh" aria-label="Mốc thực hành / Project milestones">
+      <h2 id="giai-doan-1"><span data-course-copy="vi" lang="vi">Giai đoạn 1 · Lập trình căn bản</span><span data-course-copy="en" lang="en">Stage 1 · Programming foundations</span></h2>
+      <ol class="project-steps" id="project-foundations"></ol>
+    </section>
+    <section class="project-section" id="giai-doan-2" aria-labelledby="structure-title">
+      <h2 id="structure-title"><span data-course-copy="vi" lang="vi">Giai đoạn 2 · Cấu trúc dữ liệu</span><span data-course-copy="en" lang="en">Stage 2 · Data structures</span></h2>
+      <ol class="project-steps" id="project-structures" start="14"></ol>
+    </section>
+    <section class="project-section" id="ban-giao" aria-labelledby="handoff-title">
+      <h2 id="handoff-title"><span data-course-copy="vi" lang="vi">Ghép bài lớn và bàn giao</span><span data-course-copy="en" lang="en">Integrate and submit the capstone</span></h2>
+      <ol class="project-contract">
+        <li><span data-course-copy="vi" lang="vi">Một menu gọi chung kho hồ sơ và chỉ mục. Hoàn thành ADD, LIST, FIND, UPDATE, UNDO, QUEUE, REVIEW, REPORT, TOP và ROUTE. Có thể dùng phím số tương ứng hoặc lệnh chữ.</span><span data-course-copy="en" lang="en">Use one menu backed by a shared student repository and index. Complete ADD, LIST, FIND, UPDATE, UNDO, QUEUE, REVIEW, REPORT, TOP and ROUTE. Numeric options or text commands are acceptable.</span></li>
+        <li><span data-course-copy="vi" lang="vi">Chạy theo thứ tự với dữ liệu mẫu: từ chối mã HS01 trùng, tìm lại HS01, đổi điểm 8 thành 6, hoàn tác, duyệt hai yêu cầu theo FIFO, in TOP 2 và tìm đường GATE đến 10A1.</span><span data-course-copy="en" lang="en">Run an end-to-end scenario with the sample data: reject duplicate HS01, find HS01, change 8 to 6, undo, review two FIFO requests, print TOP 2 and find a route from GATE to 10A1.</span></li>
+        <li><span data-course-copy="vi" lang="vi">Đầu ra đối chiếu: sau hoàn tác, HS01 trở về 8.5, yêu cầu cũ hơn được lấy trước, TOP 2 là HS03 rồi HS01 và ROUTE trả GATE → OFFICE → 10A1.</span><span data-course-copy="en" lang="en">Expected results: after undo, HS01’s average returns to 8.5, the earlier request is reviewed first, TOP 2 is HS03 then HS01, and ROUTE returns GATE → OFFICE → 10A1.</span></li>
+        <li><span data-course-copy="vi" lang="vi">Nộp mã nguồn, README chạy thử, dữ liệu mẫu, một lưu đồ kiểm tra đầu vào, một biểu đồ hoặc bảng số lần so sánh và bảng ca kiểm thử có kết quả thực tế.</span><span data-course-copy="en" lang="en">Submit source, setup instructions, sample data, an input-validation flowchart, a chart or table of comparison counts, and a test log with actual results.</span></li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

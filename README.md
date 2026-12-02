@@ -6,6 +6,8 @@ Mở [index.html](index.html) ngay ở thư mục gốc để đọc. Trang tổ
 
 Mỗi bài có một lưu đồ hoặc biểu đồ, một câu hỏi tự kiểm tra và một bài vận dụng. Mở gợi ý sau khi thử tự làm để so sánh với các ca kiểm thử.
 
+Chọn **Tiếng Việt**, **English** hoặc **Cả hai / Both** ở đầu trang. [Dự án Quản lý học sinh THPT](du-an-thpt.html) có 21 mốc tương ứng với 21 bài và mô-đun, cùng dữ liệu mẫu và kịch bản chạy tổng hợp. Bản PDF và slide đi kèm là tài liệu gốc tiếng Việt.
+
 ## GitHub Pages
 
 Tên kho đề xuất là `lap-trinh-can-ban-va-cau-truc-du-lieu`.

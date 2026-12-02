@@ -1,5 +1,7 @@
 .hub h1 { line-height: 1.08; font-size: clamp(2.65rem, 5.3vw, 4.65rem); text-wrap: balance; }
-.hub h1 span { display: block; color: var(--green); }
+.hub h1 .hub-title-line { display: block; color: var(--ink); }
+.hub h1 em { display: block; font-style: normal; color: var(--green); }
+.hub h1 .hub-title-line[lang="en"] { font-size: .86em; }
 .hub .hero { grid-template-columns: 1.15fr .85fr; }
 .hub-map { background: #e5f2e9; border: 1px solid #bfd5c7; border-radius: 1.2rem; box-shadow: .4rem .45rem 0 #dbebdf; margin: 0; padding: clamp(1rem, 4vw, 1.75rem); }
 .hub-map-flow { display: grid; gap: .7rem; }
