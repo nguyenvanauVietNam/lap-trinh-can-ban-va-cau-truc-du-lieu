@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1769aa"><title>10 - ATM Case Study | Lập trình căn bản</title><link rel="stylesheet" href="../styles.css"><script defer src="../notes.js"></script><link rel="stylesheet" href="../../practice.css"><script defer src="../../practice-data.js"></script><script defer src="../../practice.js"></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html">← Lập trình căn bản</a><div class="top-actions no-print"><a class="button" href="../../../index.html">Trang tổng hợp</a><button data-export-notes>Xuất ghi chú</button><label class="button">Nhập ghi chú<input class="hidden" type="file" accept="application/json,.json" data-import-notes></label><button onclick="window.print()">In bài này</button></div></header>
+<main><article class="lesson"><h2 id="10-atm-case-study">10 - ATM Case Study</h2>
+<h3 id="m-c-ti-u">Mục tiêu</h3>
+<p>Dùng một bài toán duy nhất để kết nối variables, operators, conditions, loops, functions, testing và debugging.</p>
+<h3 id="simplified-rules">Simplified rules</h3>
+<ul>
+<li><code>amount &gt; 0</code></li>
+<li><code>amount % 50000 == 0</code></li>
+<li>Sau giao dịch <code>balance &gt;= 50000</code></li>
+</ul>
+<p>Đây là mô phỏng học tập, không phải đặc tả nghiệp vụ ATM thực tế.</p>
+<h3 id="stage-1-expression">Stage 1 - Expression</h3>
+<p>Chỉ viết và đánh giá từng Boolean expression.</p>
+<h3 id="stage-2-condition">Stage 2 - Condition</h3>
+<p>Nếu tất cả rules đúng thì tính new balance, ngược lại in lý do không hợp lệ.</p>
+<h3 id="stage-3-testing">Stage 3 - Testing</h3>
+<p>Với balance 1,000,000, test 0; 50,000; 525,000; 950,000; 1,000,000.</p>
+<h3 id="stage-4-functions">Stage 4 - Functions</h3>
+<p>Tách <code>isValidAmount</code>, <code>canWithdraw</code>, <code>withdraw</code>, <code>deposit</code>, <code>showBalance</code>.</p>
+<h3 id="stage-5-loop-menu">Stage 5 - Loop/Menu</h3>
+<pre><code class="language-text">1. Check Balance
+2. Withdraw
+3. Deposit
+0. Exit</code></pre>
+<div data-foundation-practice="10"></div>
+<h3 id="stage-6-defect-injection">Stage 6 - Defect injection</h3>
+<p>Chủ động tạo các lỗi:</p>
+<ul>
+<li><code>&lt;</code> thay vì <code>&lt;=</code> hoặc ngược lại theo rule.</li>
+<li>Bỏ modulo validation.</li>
+<li>Trừ balance trước khi validate.</li>
+<li>Menu không exit.</li>
+</ul>
+<p>Học viên phải tạo test chứng minh lỗi trước khi sửa.</p>
+<h3 id="completion-evidence">Completion evidence</h3>
+<ul>
+<li>Pseudocode.</li>
+<li>Flowchart.</li>
+<li>C++ implementation.</li>
+<li>Java implementation.</li>
+<li>Test table.</li>
+<li>Giải thích một boundary defect.</li>
+</ul><section class="expanded"><h2>ATM: mô hình trạng thái và giao dịch</h2><p>Bài mô phỏng học tập, không phải quy trình ngân hàng thật. Trạng thái là balance. Chỉ cập nhật sau khi amount hợp lệ.</p>
+<h3>Rule rút tiền</h3><ol><li>amount&gt;0.</li><li>amount chia hết cho 50.000.</li><li>balance-amount≥50.000.</li></ol><div class="table-wrap"><table><thead><tr><th>Amount khi balance=1.000.000</th><th>Kết quả</th><th>Lý do</th></tr></thead><tbody><tr><td>0</td><td>Từ chối</td><td>không dương</td></tr><tr><td>50.000</td><td>Chấp nhận</td><td>còn 950.000</td></tr><tr><td>525.000</td><td>Từ chối</td><td>không chia hết</td></tr><tr><td>950.000</td><td>Chấp nhận</td><td>còn đúng 50.000</td></tr><tr><td>1.000.000</td><td>Từ chối</td><td>còn 0</td></tr></tbody></table></div><pre><code>IF amount &lt;= 0: reject
+ELSE IF amount % 50000 != 0: reject
+ELSE IF balance - amount &lt; 50000: reject
+ELSE: update balance and accept</code></pre><p>Không trừ tiền trước khi validate. Sau khi thêm menu, test Exit ngay, lựa chọn sai, nạp 0 và mọi test rút ở trên.</p></section></article><section class="note-card" data-note-id="10-atm-case-study"><h2>Ghi chú của bạn</h2><p class="muted">Ghi chú được lưu cục bộ trên trình duyệt của máy này. Muốn mang sang máy khác, chọn “Xuất ghi chú” để tải file JSON; tại máy mới chọn “Nhập ghi chú”.</p><textarea aria-label="Ghi chú bài học" placeholder="Ghi lại điều bạn hiểu, câu hỏi hoặc ví dụ của riêng bạn…"></textarea><div class="note-tools no-print"><button class="primary" data-save>Lưu ghi chú</button><button data-clear>Xóa ghi chú</button><span class="save-state" aria-live="polite"></span></div><div class="print-lines" aria-hidden="true"></div></section>
+<nav class="lesson-nav no-print" aria-label="Điều hướng bài học"><a class="button" href="lesson-09-cpp-java-side-by-side.html">← 09 - C++ vs Java Side by Side</a><a class="button primary" href="lesson-11-practice-bank.html">Bài tiếp theo →</a></nav></main><footer class="footer">Khóa tự học lập trình căn bản · HTML/CSS thuần · hoạt động ngoại tuyến</footer></div></body></html>

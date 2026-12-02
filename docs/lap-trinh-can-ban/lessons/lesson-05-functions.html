@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1769aa"><title>05 - Functions &amp; Decomposition | Lập trình căn bản</title><link rel="stylesheet" href="../styles.css"><script defer src="../notes.js"></script><link rel="stylesheet" href="../../practice.css"><script defer src="../../practice-data.js"></script><script defer src="../../practice.js"></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html">← Lập trình căn bản</a><div class="top-actions no-print"><a class="button" href="../../../index.html">Trang tổng hợp</a><button data-export-notes>Xuất ghi chú</button><label class="button">Nhập ghi chú<input class="hidden" type="file" accept="application/json,.json" data-import-notes></label><button onclick="window.print()">In bài này</button></div></header>
+<main><article class="lesson"><h2 id="05-functions-decomposition">05 - Functions &amp; Decomposition</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Hiểu parameter, argument và return value.</li>
+<li>Dùng void khi không cần trả giá trị.</li>
+<li>Tách chương trình thành các trách nhiệm nhỏ.</li>
+<li>Hiểu local scope.</li>
+</ul>
+<h3 id="decomposition-rule">Decomposition rule</h3>
+<p>Một function nên có một trách nhiệm rõ ràng và tên mô tả được hành động.</p>
+<div data-foundation-practice="05"></div>
+<h3 id="practice">Practice</h3>
+<ol>
+<li><code>sum(a,b)</code>.</li>
+<li><code>max(a,b)</code>.</li>
+<li><code>isEven(n)</code>.</li>
+<li><code>calculateBMI(weight,height)</code>.</li>
+<li><code>calculateGrade(score)</code>.</li>
+<li><code>isValidAmount(amount)</code>.</li>
+<li><code>canWithdraw(balance,amount)</code>.</li>
+<li><code>withdraw</code>, <code>deposit</code>, <code>showBalance</code>.</li>
+</ol>
+<h3 id="refactoring-lab">Refactoring lab</h3>
+<p>Cho một chương trình ATM viết toàn bộ trong main. Học viên đánh dấu các nhóm trách nhiệm, sau đó tách thành function mà không thay đổi business logic.</p>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Quên return.</li>
+<li>Return sai type.</li>
+<li>Nhầm parameter và argument.</li>
+<li>Mong local variable tồn tại ngoài function.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Viết calculator trong đó mỗi operation là một function riêng.</p><section class="expanded"><h2>Hàm: một hợp đồng nhỏ cho mỗi trách nhiệm</h2><p>Function nhận input qua parameter, xử lý một trách nhiệm và có thể trả output. Parameter là tên trong khai báo; argument là giá trị khi gọi. return type phải khớp kết quả; void không trả giá trị.</p>
+<pre><code>double rectangleArea(double length, double width) {
+    return length * width;
+}</code></pre><p>Primitive truyền theo value trong C++ và Java: thay parameter không tự sửa biến số của caller. Local variable chỉ dùng trong scope khai báo. Tách validate, tính toán và hiển thị để logic có thể kiểm thử độc lập.</p><h3>Thực hành theo contract</h3><section class="practice-card"><div class="practice-title"><h3>sum(a,b), max(a,b)</h3><span>Easy</span></div><p><b>Kiến thức:</b> Parameter và return.</p><p><b>Input / Process / Output và quy tắc:</b> Nhận hai số; trả tổng hoặc lớn nhất; xác định behavior khi bằng nhau.</p><p><b>Test gợi ý:</b> âm; dương; bằng; gần giới hạn.</p><p><b>Hint:</b> Viết input/output contract.</p></section><section class="practice-card"><div class="practice-title"><h3>isEven, calculateBMI</h3><span>Easy</span></div><p><b>Kiến thức:</b> Boolean và validation.</p><p><b>Input / Process / Output và quy tắc:</b> isEven trả true/false; BMI trả kg/m² với height>0.</p><p><b>Test gợi ý:</b> n=0/âm; height=0/âm.</p><p><b>Hint:</b> Không in từ hàm predicate; chặn mẫu số 0.</p></section><section class="practice-card"><div class="practice-title"><h3>calculateGrade, isValidAmount</h3><span>Medium</span></div><p><b>Kiến thức:</b> Nhánh và rule.</p><p><b>Input / Process / Output và quy tắc:</b> Trả grade theo ngưỡng hoặc Boolean hợp lệ theo đặc tả.</p><p><b>Test gợi ý:</b> mỗi boundary và ngoài miền.</p><p><b>Hint:</b> Không tự đặt ngưỡng khi đề chưa nêu.</p></section><section class="practice-card"><div class="practice-title"><h3>canWithdraw / withdraw / deposit</h3><span>Medium</span></div><p><b>Kiến thức:</b> Tách kiểm tra khỏi cập nhật state.</p><p><b>Input / Process / Output và quy tắc:</b> canWithdraw chỉ kiểm tra; transaction đổi balance khi hợp lệ.</p><p><b>Test gợi ý:</b> invalid amount; còn đúng min; nạp 0.</p><p><b>Hint:</b> Chỉ cập nhật sau khi validate pass.</p></section><section class="practice-card"><div class="practice-title"><h3>Refactor ATM / Calculator</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Phân rã không đổi hành vi.</p><p><b>Input / Process / Output và quy tắc:</b> Tách menu/input/operation/output thành hàm dễ đọc.</p><p><b>Test gợi ý:</b> So sánh cùng regression inputs trước/sau.</p><p><b>Hint:</b> Refactor từng hàm và chạy lại tests.</p></section><h3>Checklist</h3><ul><li>Một trách nhiệm mỗi function.</li><li>Tên nói rõ hành động/kết quả.</li><li>Có test cho return và invalid input.</li></ul></section></article><section class="note-card" data-note-id="05-functions"><h2>Ghi chú của bạn</h2><p class="muted">Ghi chú được lưu cục bộ trên trình duyệt của máy này. Muốn mang sang máy khác, chọn “Xuất ghi chú” để tải file JSON; tại máy mới chọn “Nhập ghi chú”.</p><textarea aria-label="Ghi chú bài học" placeholder="Ghi lại điều bạn hiểu, câu hỏi hoặc ví dụ của riêng bạn…"></textarea><div class="note-tools no-print"><button class="primary" data-save>Lưu ghi chú</button><button data-clear>Xóa ghi chú</button><span class="save-state" aria-live="polite"></span></div><div class="print-lines" aria-hidden="true"></div></section>
+<nav class="lesson-nav no-print" aria-label="Điều hướng bài học"><a class="button" href="lesson-04-loops.html">← 04 - Loops</a><a class="button primary" href="lesson-06-arrays-strings.html">Bài tiếp theo →</a></nav></main><footer class="footer">Khóa tự học lập trình căn bản · HTML/CSS thuần · hoạt động ngoại tuyến</footer></div></body></html>

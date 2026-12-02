@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1769aa"><title>03 - Operators &amp; Conditions | Lập trình căn bản</title><link rel="stylesheet" href="../styles.css"><script defer src="../notes.js"></script><link rel="stylesheet" href="../../practice.css"><script defer src="../../practice-data.js"></script><script defer src="../../practice.js"></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html">← Lập trình căn bản</a><div class="top-actions no-print"><a class="button" href="../../../index.html">Trang tổng hợp</a><button data-export-notes>Xuất ghi chú</button><label class="button">Nhập ghi chú<input class="hidden" type="file" accept="application/json,.json" data-import-notes></label><button onclick="window.print()">In bài này</button></div></header>
+<main><article class="lesson"><h2 id="03-operators-conditions">03 - Operators &amp; Conditions</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Dùng arithmetic, comparison và logical operators.</li>
+<li>Viết if/else và else-if.</li>
+<li>Biến business rule thành Boolean expression.</li>
+<li>Nhận diện boundary case.</li>
+</ul>
+<h3 id="mental-model">Mental model</h3>
+<p>Một condition trả về true hoặc false. Nhiều rule có thể nối bằng AND/OR.</p>
+<p>Ví dụ ATM:</p>
+<ul>
+<li>amount &gt; 0</li>
+<li>amount % 50000 == 0</li>
+<li>balance - amount &gt;= 50000</li>
+</ul>
+<p>Rút tiền hợp lệ khi cả ba điều kiện đều đúng.</p>
+<div data-foundation-practice="03"></div>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>Even/Odd dùng <code>%</code>.</li>
+<li>Positive/Negative/Zero.</li>
+<li>Chia hết cho 3, cho 5, hoặc cả hai.</li>
+<li>Adult Checker.</li>
+<li>Grade Classification.</li>
+<li>Largest of Three.</li>
+<li>Ticket Price theo nhóm tuổi/quy tắc đề bài.</li>
+<li>ATM Withdrawal Validator.</li>
+</ol>
+<h3 id="boundary-drill">Boundary drill</h3>
+<p>Với balance = 1,000,000 và minimum remaining = 50,000, kiểm thử:</p>
+<ul>
+<li>0</li>
+<li>50,000</li>
+<li>525,000</li>
+<li>950,000</li>
+<li>1,000,000</li>
+</ul>
+<p>Học viên phải ghi Expected trước khi Run.</p>
+<h3 id="debug-challenge">Debug challenge</h3>
+<p>Cố ý thay <code>&gt;= 50000</code> thành <code>&gt; 50000</code>. Tìm test case phân biệt hai phiên bản và giải thích lỗi.</p><section class="expanded"><h2>Toán tử và điều kiện: biến rule thành biểu thức Boolean</h2><p>Phép số học tạo giá trị; phép so sánh tạo true/false; && nối điều kiện đồng thời, || nối lựa chọn, ! đảo kết quả. && và || có short-circuit. Dùng dấu ngoặc để làm rõ logic.</p>
+<div class="table-wrap"><table><thead><tr><th>Loại</th><th>Toán tử</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Số học</td><td>+ - * / %</td><td>tính, chia dư</td><td>n%2==0</td></tr><tr><td>So sánh</td><td>== != &lt; &lt;= &gt; &gt;=</td><td>Boolean</td><td>score&gt;=5</td></tr><tr><td>Logic</td><td>&amp;&amp; || !</td><td>ghép/đảo điều kiện</td><td>age&gt;=18 &amp;&amp; hasId</td></tr></tbody></table></div>
+<p>ATM: amount&gt;0, amount%50000==0, balance-amount&gt;=50000. Ba mệnh đề đều phải đúng. Boundary của score≥5 là 4, 5, 6; test đúng ngưỡng mới phân biệt được &gt; với ≥.</p><h3>Thực hành</h3><section class="practice-card"><div class="practice-title"><h3>Even / Odd</h3><span>Easy</span></div><p><b>Kiến thức:</b> Modulo và if/else.</p><p><b>Input / Process / Output và quy tắc:</b> Input n nguyên; output chẵn nếu n%2==0, ngược lại lẻ.</p><p><b>Test gợi ý:</b> 0; số âm; số lẻ.</p><p><b>Hint:</b> Định nghĩa theo phần dư, không dựa vào chuỗi.</p></section><section class="practice-card"><div class="practice-title"><h3>Positive / Negative / Zero</h3><span>Easy</span></div><p><b>Kiến thức:</b> Ba miền không giao nhau.</p><p><b>Input / Process / Output và quy tắc:</b> Input x; output một trong ba nhãn.</p><p><b>Test gợi ý:</b> Âm; 0; dương.</p><p><b>Hint:</b> Xử lý zero riêng.</p></section><section class="practice-card"><div class="practice-title"><h3>Divisible by 3/5</h3><span>Easy</span></div><p><b>Kiến thức:</b> Modulo, AND/OR.</p><p><b>Input / Process / Output và quy tắc:</b> Phân loại cả hai, chỉ 3, chỉ 5, không chia hết.</p><p><b>Test gợi ý:</b> 3;5;15;0;7.</p><p><b>Hint:</b> Nhánh “cả hai” trước hai nhánh riêng.</p></section><section class="practice-card"><div class="practice-title"><h3>Adult / Grade Classifier</h3><span>Medium</span></div><p><b>Kiến thức:</b> Ngưỡng và thứ tự nhánh.</p><p><b>Input / Process / Output và quy tắc:</b> Dùng ngưỡng tuổi/điểm được đề bài cung cấp; output nhóm tương ứng.</p><p><b>Test gợi ý:</b> ngưỡng-1; ngưỡng; ngưỡng+1; ngoài miền.</p><p><b>Hint:</b> Chốt khoảng bao gồm đầu mút.</p></section><section class="practice-card"><div class="practice-title"><h3>Largest of Three</h3><span>Medium</span></div><p><b>Kiến thức:</b> Nhiều so sánh và trường hợp bằng nhau.</p><p><b>Input / Process / Output và quy tắc:</b> Input a,b,c; output max.</p><p><b>Test gợi ý:</b> ba số bằng; hai max bằng; số âm.</p><p><b>Hint:</b> Đối chiếu ứng viên với cả hai số còn lại.</p></section><section class="practice-card"><div class="practice-title"><h3>Ticket Price & ATM Validation</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Nhiều rule và boundary.</p><p><b>Input / Process / Output và quy tắc:</b> Input age/ticket hoặc balance/amount; output giá/kết quả và lý do.</p><p><b>Test gợi ý:</b> mọi ngưỡng; amount=0; không chia hết; số dư còn đúng 50.000.</p><p><b>Hint:</b> Tách validate khỏi cập nhật trạng thái.</p></section><h3>Self-check</h3><ul><li>Diễn đạt Boolean bằng lời.</li><li>Test dưới/đúng/trên ngưỡng.</li><li>Phân biệt = gán và == so sánh.</li></ul></section></article><section class="note-card" data-note-id="03-operators-conditions"><h2>Ghi chú của bạn</h2><p class="muted">Ghi chú được lưu cục bộ trên trình duyệt của máy này. Muốn mang sang máy khác, chọn “Xuất ghi chú” để tải file JSON; tại máy mới chọn “Nhập ghi chú”.</p><textarea aria-label="Ghi chú bài học" placeholder="Ghi lại điều bạn hiểu, câu hỏi hoặc ví dụ của riêng bạn…"></textarea><div class="note-tools no-print"><button class="primary" data-save>Lưu ghi chú</button><button data-clear>Xóa ghi chú</button><span class="save-state" aria-live="polite"></span></div><div class="print-lines" aria-hidden="true"></div></section>
+<nav class="lesson-nav no-print" aria-label="Điều hướng bài học"><a class="button" href="lesson-02-variables-input-output.html">← 02 - Input, Output, Variables &amp; Data Types</a><a class="button primary" href="lesson-04-loops.html">Bài tiếp theo →</a></nav></main><footer class="footer">Khóa tự học lập trình căn bản · HTML/CSS thuần · hoạt động ngoại tuyến</footer></div></body></html>

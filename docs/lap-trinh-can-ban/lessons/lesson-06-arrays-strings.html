@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1769aa"><title>06 - Arrays &amp; Strings | Lập trình căn bản</title><link rel="stylesheet" href="../styles.css"><script defer src="../notes.js"></script><link rel="stylesheet" href="../../practice.css"><script defer src="../../practice-data.js"></script><script defer src="../../practice.js"></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html">← Lập trình căn bản</a><div class="top-actions no-print"><a class="button" href="../../../index.html">Trang tổng hợp</a><button data-export-notes>Xuất ghi chú</button><label class="button">Nhập ghi chú<input class="hidden" type="file" accept="application/json,.json" data-import-notes></label><button onclick="window.print()">In bài này</button></div></header>
+<main><article class="lesson"><h2 id="06-arrays-strings">06 - Arrays &amp; Strings</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Hiểu index và traversal.</li>
+<li>Search, sum, min, max, average.</li>
+<li>Xử lý chuỗi cơ bản.</li>
+<li>Kết hợp array + loop + function.</li>
+</ul>
+<h3 id="concepts">Concepts</h3>
+<p>Array lưu nhiều giá trị cùng loại. Index thông thường bắt đầu từ 0. Học viên cần đặc biệt chú ý điều kiện biên khi truy cập array.</p>
+<div data-foundation-practice="06"></div>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>Nhập N điểm.</li>
+<li>Sum/Average.</li>
+<li>Min/Max.</li>
+<li>Count Pass/Fail.</li>
+<li>Linear Search.</li>
+<li>Reverse Array.</li>
+<li>Đếm ký tự trong String.</li>
+<li>Tìm tên/ID sinh viên.</li>
+</ol>
+<h3 id="testing-focus">Testing focus</h3>
+<ul>
+<li>Array rỗng nếu thiết kế cho phép.</li>
+<li>Một phần tử.</li>
+<li>Nhiều phần tử bằng nhau.</li>
+<li>Search không thấy.</li>
+<li>First/last index.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Tạo chương trình thống kê điểm: average, min, max, số pass/fail và tìm điểm cụ thể.</p><section class="expanded"><h2>Mảng và chuỗi: dãy dữ liệu, index và điều kiện biên</h2><p>Mảng có N phần tử thường dùng index 0..N-1. Phần tử thứ k ở index k-1. Truy cập ngoài miền là lỗi; C++ built-in array không tự kiểm tra biên. String có độ dài thay đổi; byte/code unit không nhất thiết bằng ký tự nhìn thấy.</p>
+<pre><code>scores = [8, 7, 9]
+index    0  1  2
+count = 3; last index = count - 1</code></pre><p>Traversal duyệt từng phần tử. Sum khởi tạo 0; min/max nên khởi tạo từ phần tử đầu. Average phải xử lý list rỗng trước khi chia. Linear search trả vị trí đầu hoặc not-found theo contract.</p><h3>Thực hành</h3><section class="practice-card"><div class="practice-title"><h3>Nhập N điểm / Sum-Average</h3><span>Easy</span></div><p><b>Kiến thức:</b> Traversal và accumulator.</p><p><b>Input / Process / Output và quy tắc:</b> Input N điểm; output tổng/trung bình; N=0 phải định nghĩa.</p><p><b>Test gợi ý:</b> N=1; nhiều; N=0; số thập phân.</p><p><b>Hint:</b> Chia double khi cần phần lẻ.</p></section><section class="practice-card"><div class="practice-title"><h3>Min-Max / Pass-Fail Count</h3><span>Easy</span></div><p><b>Kiến thức:</b> So sánh và đếm.</p><p><b>Input / Process / Output và quy tắc:</b> Output min,max, số pass/fail theo ngưỡng đã nêu.</p><p><b>Test gợi ý:</b> 1 phần tử; tất cả pass/fail; đúng threshold; rỗng.</p><p><b>Hint:</b> Min/max từ phần tử đầu; xác định > hay >=.</p></section><section class="practice-card"><div class="practice-title"><h3>Linear Search / Reverse Array</h3><span>Medium</span></div><p><b>Kiến thức:</b> Index và thứ tự.</p><p><b>Input / Process / Output và quy tắc:</b> Tìm vị trí hoặc đảo thứ tự.</p><p><b>Test gợi ý:</b> đầu/cuối; trùng; không thấy; 1 phần tử; rỗng.</p><p><b>Hint:</b> Quy định index 0-based hay vị trí 1-based.</p></section><section class="practice-card"><div class="practice-title"><h3>Character Count / Find Student</h3><span>Medium</span></div><p><b>Kiến thức:</b> String và equality.</p><p><b>Input / Process / Output và quy tắc:</b> Đếm theo quy ước hoặc tìm ID/name.</p><p><b>Test gợi ý:</b> chuỗi rỗng; dấu cách; hoa/thường; ID trùng.</p><p><b>Hint:</b> Đọc full line khi tên chứa dấu cách.</p></section><section class="practice-card"><div class="practice-title"><h3>Score Statistics</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Array+loop+function.</p><p><b>Input / Process / Output và quy tắc:</b> avg,min,max,pass/fail,search cùng dữ liệu.</p><p><b>Test gợi ý:</b> rỗng; một; hòa; boundary pass; không thấy.</p><p><b>Hint:</b> Tách thống kê thành hàm nhỏ.</p></section></section><p><a href="../../cau-truc-du-lieu/index.html#array-list">Học tiếp mảng và danh sách liên kết</a></p></article><section class="note-card" data-note-id="06-arrays-strings"><h2>Ghi chú của bạn</h2><p class="muted">Ghi chú được lưu cục bộ trên trình duyệt của máy này. Muốn mang sang máy khác, chọn “Xuất ghi chú” để tải file JSON; tại máy mới chọn “Nhập ghi chú”.</p><textarea aria-label="Ghi chú bài học" placeholder="Ghi lại điều bạn hiểu, câu hỏi hoặc ví dụ của riêng bạn…"></textarea><div class="note-tools no-print"><button class="primary" data-save>Lưu ghi chú</button><button data-clear>Xóa ghi chú</button><span class="save-state" aria-live="polite"></span></div><div class="print-lines" aria-hidden="true"></div></section>
+<nav class="lesson-nav no-print" aria-label="Điều hướng bài học"><a class="button" href="lesson-05-functions.html">← 05 - Functions &amp; Decomposition</a><a class="button primary" href="lesson-07-problem-solving-pseudocode-flowchart.html">Bài tiếp theo →</a></nav></main><footer class="footer">Khóa tự học lập trình căn bản · HTML/CSS thuần · hoạt động ngoại tuyến</footer></div></body></html>

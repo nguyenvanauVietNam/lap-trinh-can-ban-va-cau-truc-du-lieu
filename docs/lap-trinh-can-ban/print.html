@@ -1,0 +1,622 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Lập trình căn bản - Tài liệu khóa học</title><link rel="stylesheet" href="styles.css"></head><body><div class="shell"><section class="hero"><div class="hero-grid"><div><div class="eyebrow">Tài liệu tự học · C++ và Java</div><h1>Lập trình căn bản</h1><p>13 bài học từ nền tảng đến dự án quản lý sinh viên.</p></div><img src="assets/course-roadmap.png" alt="Lộ trình khóa học"></div></section><article class="lesson"><h2 id="l-p-tr-nh-c-n-b-n-course-map">Lập trình căn bản - Course Map</h2>
+<h3 id="m-c-ti-u">Mục tiêu</h3>
+<p>Khóa tự học dành cho người mới, dùng C++ và Java để học tư duy lập trình. Đích đến là học viên tự phân tích bài toán nhỏ, viết code console, compile/run, test, debug và giải thích được lời giải.</p>
+<h3 id="learning-loop-b-t-bu-c">Learning loop bắt buộc</h3>
+<p>Problem -&gt; Input/Output -&gt; Rules -&gt; Example -&gt; Pseudocode -&gt; Flowchart -&gt; C++ -&gt; Java -&gt; Predict -&gt; Run -&gt; Test -&gt; Debug -&gt; Explain -&gt; Challenge</p>
+<h3 id="l-tr-nh">Lộ trình</h3>
+<ol>
+<li>Foundations &amp; môi trường</li>
+<li>Input/Output, Variables, Data Types</li>
+<li>Operators &amp; Expressions</li>
+<li>Conditions</li>
+<li>Loops</li>
+<li>Functions</li>
+<li>Arrays &amp; Strings</li>
+<li>Problem Solving, Pseudocode &amp; Flowchart</li>
+<li>Debugging &amp; Testing</li>
+<li>C++ vs Java</li>
+<li>ATM Case Study</li>
+<li>Final Project</li>
+<li>Learning with AI</li>
+</ol>
+<h3 id="quy-t-c-t-h-c">Quy tắc tự học</h3>
+<ul>
+<li>Không xem solution trước khi tự thử.</li>
+<li>Trước khi Run phải dự đoán output.</li>
+<li>Bài có điều kiện phải nghĩ boundary case.</li>
+<li>Khi lỗi: ghi Expected, Actual, giả thuyết nguyên nhân, sửa, retest.</li>
+<li>Sau mỗi bài phải tự giải thích code bằng lời.</li>
+</ul>
+<h3 id="definition-of-done-to-n-kh-a">Definition of Done toàn khóa</h3>
+<p>Học viên hoàn thành khi có thể tự tạo project, nhập/xuất dữ liệu, dùng if/loop/function/array/string, viết pseudocode, tạo test case, debug lỗi phổ biến và hoàn thành Student Management Console.</p></article><article class="lesson"><h2 id="01-foundations-development-environment">01 - Foundations &amp; Development Environment</h2>
+<h3 id="learning-objectives">Learning objectives</h3>
+<ul>
+<li>Phân biệt source code, compiler, runtime và executable/class.</li>
+<li>Mô tả Input -&gt; Process -&gt; Output.</li>
+<li>Tạo và chạy Hello World bằng C++ và Java.</li>
+<li>Nhận biết compiler error cơ bản.</li>
+</ul>
+<h3 id="concept">Concept</h3>
+<p>Máy tính không hiểu trực tiếp ý định của người viết chương trình. Ta biểu diễn chỉ thị bằng source code, sau đó compiler/runtime giúp hệ thống thực thi.</p>
+<p>C++ cơ bản: source <code>.cpp</code> -&gt; compiler -&gt; executable.</p>
+<p>Java cơ bản: source <code>.java</code> -&gt; <code>javac</code> -&gt; bytecode <code>.class</code> -&gt; JVM.</p>
+<h3 id="setup-xu-t">Setup đề xuất</h3>
+<ul>
+<li>Editor: Visual Studio Code hoặc IntelliJ IDEA Community cho Java.</li>
+<li>C++: GCC/G++ hoặc compiler tương đương.</li>
+<li>Java: JDK.</li>
+<li>Terminal dùng để kiểm tra compile/run thay vì chỉ phụ thuộc nút Run của IDE.</li>
+</ul>
+<h3 id="first-commands">First commands</h3>
+<p>C++:</p>
+<pre><code class="language-bash">g++ main.cpp -o main
+./main</code></pre>
+<p>Java:</p>
+<pre><code class="language-bash">javac Main.java
+java Main</code></pre>
+<h3 id="practice">Practice</h3>
+<h4 id="p01-hello-world">P01 Hello World</h4>
+<p>Tạo chương trình in <code>Hello, Programmer!</code> bằng cả hai ngôn ngữ.</p>
+<h4 id="p02-personal-introduction">P02 Personal introduction</h4>
+<p>In tên, thành phố và mục tiêu học lập trình trên 3 dòng.</p>
+<h4 id="p03-break-me-fix-me">P03 Break me, fix me</h4>
+<p>Chủ động xóa <code>;</code>, sai tên biến hoặc sai dấu ngoặc. Compile; đọc error; ghi dòng lỗi; sửa; compile lại.</p>
+<h4 id="p04-input-output">P04 Input -&gt; Output</h4>
+<p>Nhập tên và năm sinh, in câu chào cùng năm sinh.</p>
+<h4 id="challenge">Challenge</h4>
+<p>Không dùng nút Run của IDE. Tự compile và run từ terminal.</p>
+<h3 id="self-check">Self-check</h3>
+<ul>
+<li>Tôi giải thích được compile khác run thế nào.</li>
+<li>Tôi biết file source của C++ và Java.</li>
+<li>Tôi có thể đọc vị trí dòng lỗi từ compiler message.</li>
+</ul><section class="expanded"><h2>Nền tảng: từ yêu cầu đến chương trình chạy</h2><p>Source code là chỉ dẫn người viết. Compiler kiểm tra và dịch code; runtime cung cấp môi trường thực thi. Compile thành công không đồng nghĩa kết quả đúng: hãy chạy với input đã chọn và so với expected output.</p>
+<div class="concept-flow"><span>Đề bài</span><b>→</b><span>Phân tích</span><b>→</b><span>Code</span><b>→</b><span>Compile</span><b>→</b><span>Run</span><b>→</b><span>Output</span></div>
+<h3>C++ và Java khác nhau ở bước thực thi</h3><p>C++ thường tạo executable phù hợp với hệ điều hành/kiến trúc. Java biên dịch thành bytecode rồi chạy trên JVM. Terminal giúp thấy rõ lệnh và thông báo lỗi; IDE/editor là lựa chọn của người học, không phải điều kiện để đọc khóa học.</p>
+<pre><code>g++ main.cpp -o main
+./main       # Linux/macOS; Windows thường dùng main.exe
+
+javac Main.java
+java Main</code></pre><p>Đọc lệnh theo thứ tự: compiler nhận file nguồn, báo lỗi nếu có; nếu compile thành công thì lệnh run khởi động chương trình. Tên file/class Java cần khớp quy tắc tên class public.</p>
+<h3>Thực hành phân tích</h3><section class="practice-card"><div class="practice-title"><h3>P01 · Hello World</h3><span>Easy · 10 phút</span></div><p><b>Kiến thức:</b> Cấu trúc chương trình, output.</p><p><b>Input / Process / Output và quy tắc:</b> Input không có; in chính xác một dòng Hello, Programmer!.</p><p><b>Test gợi ý:</b> Đúng hoa/thường; không dòng debug thừa.</p><p><b>Hint:</b> Ghi output chính xác trước khi chạy.</p></section><section class="practice-card"><div class="practice-title"><h3>P02 · Personal Introduction</h3><span>Easy · 15 phút</span></div><p><b>Kiến thức:</b> String và nhiều lệnh output.</p><p><b>Input / Process / Output và quy tắc:</b> Input có thể cố định; output gồm tên, thành phố, mục tiêu trên ba dòng.</p><p><b>Test gợi ý:</b> Tên nhiều từ; chuỗi rỗng nếu cho phép nhập.</p><p><b>Hint:</b> Tách ba trường và định dạng trước.</p></section><section class="practice-card"><div class="practice-title"><h3>P03 · Break me, fix me</h3><span>Medium · 20 phút</span></div><p><b>Kiến thức:</b> Compile error và cách đọc diagnostics.</p><p><b>Input / Process / Output và quy tắc:</b> Mỗi lần cố ý tạo đúng một lỗi; sửa để biên dịch rồi chạy lại.</p><p><b>Test gợi ý:</b> Thiếu dấu chấm phẩy, sai tên, thiếu ngoặc; mỗi loại một lượt.</p><p><b>Hint:</b> Đọc dòng compiler đầu tiên chỉ ra, xem thêm dòng trước đó.</p></section><section class="practice-card"><div class="practice-title"><h3>P04 · Input → Output</h3><span>Medium · 20 phút</span></div><p><b>Kiến thức:</b> Console input và kiểu dữ liệu.</p><p><b>Input / Process / Output và quy tắc:</b> Nhập tên/năm sinh; in lời chào có dữ liệu tương ứng.</p><p><b>Test gợi ý:</b> Tên có dấu cách; năm hiện tại; năm sinh tương lai.</p><p><b>Hint:</b> Xác định loại dữ liệu của từng input.</p></section><h3>Tự kiểm</h3><ul><li>Giải thích được compile khác run.</li><li>Dự đoán output trước khi chạy.</li><li>Tái hiện và sửa được một lỗi compiler.</li></ul></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="02-input-output-variables-data-types">02 - Input, Output, Variables &amp; Data Types</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Khai báo, khởi tạo và thay đổi biến.</li>
+<li>Chọn kiểu dữ liệu phù hợp.</li>
+<li>Nhập/xuất dữ liệu console.</li>
+<li>Hiểu scope và type conversion ở mức cơ bản.</li>
+</ul>
+<h3 id="core-concepts">Core concepts</h3>
+<p>Variable là vùng nhớ có tên dùng lưu giá trị. Phân biệt declaration, initialization và assignment.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Concept</th>
+<th>C++</th>
+<th>Java</th>
+</tr></thead><tbody>
+<tr><td>integer</td><td>int</td><td>int</td></tr>
+<tr><td>large integer</td><td>long long</td><td>long</td></tr>
+<tr><td>decimal</td><td>double</td><td>double</td></tr>
+<tr><td>boolean</td><td>bool</td><td>boolean</td></tr>
+<tr><td>character</td><td>char</td><td>char</td></tr>
+<tr><td>text</td><td>string</td><td>String</td></tr>
+</tbody></table></div>
+<h3 id="worked-example">Worked example</h3>
+<p>Bài toán: nhập chiều dài và rộng, tính diện tích.</p>
+<p>IPO:</p>
+<ul>
+<li>Input: length, width</li>
+<li>Process: area = length * width</li>
+<li>Output: area</li>
+</ul>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>Age Calculator: năm hiện tại - năm sinh.</li>
+<li>Rectangle: diện tích + chu vi.</li>
+<li>Celsius -&gt; Fahrenheit: <code>F = C * 9 / 5 + 32</code>.</li>
+<li>BMI: <code>weight / (height * height)</code>.</li>
+<li>Coffee Bill: quantity * unitPrice.</li>
+<li>Time Converter: tổng giây -&gt; giờ/phút/giây.</li>
+</ol>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Integer division làm mất phần thập phân.</li>
+<li>Dùng biến trước khi có giá trị hợp lệ.</li>
+<li>Nhầm <code>=</code> với ý nghĩa so sánh.</li>
+<li>Input kiểu số nhưng người dùng nhập text.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Tính tổng hóa đơn gồm giá, số lượng và phần trăm giảm giá. In subtotal, discount và final total.</p><section class="expanded"><h2>Biến và kiểu dữ liệu: chọn theo miền giá trị</h2><p>Biến là tên gắn với giá trị có kiểu. Declaration tạo biến; initialization gán ban đầu; assignment cập nhật. Khởi tạo biến trước khi đọc để tránh dùng giá trị không xác định trong C++ hoặc biến cục bộ chưa được gán trong Java.</p>
+<h3>Kích thước kiểu nguyên thủy Java</h3><div class="table-wrap"><table><thead><tr><th>Kiểu</th><th>Kích thước</th><th>Miền / độ chính xác</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>byte</td><td>1 byte</td><td>-128..127</td><td>integer nhỏ</td></tr><tr><td>short</td><td>2 byte</td><td>-32,768..32,767</td><td>integer vừa</td></tr><tr><td>int</td><td>4 byte</td><td>-2,147,483,648..2,147,483,647</td><td>đếm, tuổi</td></tr><tr><td>long</td><td>8 byte</td><td>khoảng ±9.22×10¹⁸</td><td>số nguyên lớn; literal thêm L</td></tr><tr><td>float</td><td>4 byte</td><td>IEEE 754 binary32, khoảng 6–7 chữ số có nghĩa; giá trị dương nhỏ nhất cỡ 1.4×10⁻⁴⁵, lớn nhất cỡ 3.4×10³⁸</td><td>đo lường xấp xỉ; hậu tố f</td></tr><tr><td>double</td><td>8 byte</td><td>IEEE 754 binary64, khoảng 15–16 chữ số có nghĩa; cỡ 4.9×10⁻³²⁴ đến 1.8×10³⁰⁸</td><td>số thực thường dùng</td></tr><tr><td>char</td><td>2 byte</td><td>UTF-16 code unit, 0..65,535</td><td>một code unit; ký tự Unicode đôi khi cần 2</td></tr><tr><td>boolean</td><td>Không quy định số byte cụ thể</td><td>true / false</td><td>điều kiện</td></tr></tbody></table></div>
+<h3>Kích thước C++: phổ biến nhưng không cố định</h3><div class="table-wrap"><table><thead><tr><th>Kiểu</th><th>Thường gặp</th><th>Bảo đảm / lưu ý</th></tr></thead><tbody><tr><td>char</td><td>1 byte</td><td>sizeof(char)=1; một byte C++ có ít nhất 8 bit.</td></tr><tr><td>short</td><td>2 byte</td><td>Ít nhất 16 bit.</td></tr><tr><td>int</td><td>4 byte</td><td>Ít nhất 16 bit; thường 32 bit.</td></tr><tr><td>long</td><td>Windows 64-bit thường 4; Unix 64-bit thường 8</td><td>Ít nhất 32 bit; phụ thuộc ABI/compiler.</td></tr><tr><td>long long</td><td>8 byte</td><td>Ít nhất 64 bit.</td></tr><tr><td>unsigned int</td><td>Thường 4 byte</td><td>Không âm; khi rộng 32 bit thì 0..4,294,967,295.</td></tr><tr><td>float/double</td><td>4/8 byte</td><td>Thường theo IEEE 754, nhưng kiểm tra implementation khi cần.</td></tr><tr><td>bool</td><td>Thường 1 byte</td><td>Kích thước implementation-defined.</td></tr><tr><td>std::string</td><td>Không có số byte cố định</td><td>Object và buffer ký tự là hai phần; phụ thuộc thư viện/kích thước nội dung.</td></tr></tbody></table></div>
+<p>Kích thước các kiểu C++ được implementation quy định trong giới hạn chuẩn. Dùng <code>sizeof(T)</code> để xem kích thước object và <code>std::numeric_limits&lt;T&gt;</code> để xem miền giá trị trên compiler hiện tại. Kiểu <code>unsigned</code> loại bỏ số âm; kiểu có độ rộng cố định trong <code>&lt;cstdint&gt;</code> dùng khi header đó cung cấp kiểu tương ứng. Java quy định độ rộng primitive; không có <code>sizeof</code> tổng quát cho object, và kích thước String phụ thuộc JVM/runtime.</p>
+<h3>Đo kích thước và miền giá trị bằng code</h3><pre><code>// C++: chạy trên compiler của bạn để xem kết quả thực tế
+#include &lt;climits&gt;
+#include &lt;iostream&gt;
+#include &lt;limits&gt;
+int main() {
+    std::cout &lt;&lt; "int: " &lt;&lt; sizeof(int) &lt;&lt; " bytes, "
+              &lt;&lt; sizeof(int) * CHAR_BIT &lt;&lt; " bits\n";
+    std::cout &lt;&lt; "int range: " &lt;&lt; std::numeric_limits&lt;int&gt;::min()
+              &lt;&lt; ".." &lt;&lt; std::numeric_limits&lt;int&gt;::max() &lt;&lt; '\n';
+}
+
+// Java: độ rộng primitive do ngôn ngữ quy định
+class Main {
+    public static void main(String[] args) {
+        int count = 12;
+        long population = 8_000_000_000L;
+        double height = 1.72;
+        boolean passed = true;
+        char initial = 'A';
+        String name = "An Nguyen";
+    }
+}</code></pre>
+<h3>Chọn kiểu và sai số</h3><ul><li>Chọn kiểu đủ miền giá trị; phép tính cũng phải đủ miền, không chỉ biến đầu ra.</li><li>Phép chia số nguyên có thể bỏ phần lẻ; dùng double khi cần phần thập phân.</li><li>Số thực nhị phân có sai số làm tròn; không dùng double cho tiền cần chính xác tuyệt đối.</li><li>C++ std::string và Java String không phải kiểu primitive có kích thước cố định.</li><li>char Java là một UTF-16 code unit; không luôn đồng nghĩa một ký tự người dùng nhìn thấy.</li></ul><h3>Bài tập có phân tích IPO</h3><section class="practice-card"><div class="practice-title"><h3>Age Calculator</h3><span>Easy</span></div><p><b>Kiến thức:</b> Số nguyên, trừ và phạm vi.</p><p><b>Input / Process / Output và quy tắc:</b> Input: năm hiện tại/năm sinh. Process: hiệu hai năm. Output: tuổi theo năm; chưa xét ngày tháng sinh.</p><p><b>Test gợi ý:</b> Cùng năm; năm sinh tương lai; năm xa.</p><p><b>Hint:</b> Nêu quy ước tuổi xấp xỉ theo năm.</p></section><section class="practice-card"><div class="practice-title"><h3>Rectangle</h3><span>Easy</span></div><p><b>Kiến thức:</b> Phép nhân/cộng, đơn vị, kiểu số.</p><p><b>Input / Process / Output và quy tắc:</b> Input: length,width dương. Process: area=l×w, perimeter=2(l+w). Output: diện tích và chu vi.</p><p><b>Test gợi ý:</b> Hình vuông; cạnh thập phân; zero/âm.</p><p><b>Hint:</b> Không trộn đơn vị diện tích và độ dài.</p></section><section class="practice-card"><div class="practice-title"><h3>Celsius → Fahrenheit</h3><span>Easy</span></div><p><b>Kiến thức:</b> Biểu thức và số thực.</p><p><b>Input / Process / Output và quy tắc:</b> F=C×9/5+32.</p><p><b>Test gợi ý:</b> 0°C;100°C;-40°C; số lẻ.</p><p><b>Hint:</b> Tránh chia nguyên ở 9/5.</p></section><section class="practice-card"><div class="practice-title"><h3>BMI</h3><span>Medium</span></div><p><b>Kiến thức:</b> Số thực, validation và công thức.</p><p><b>Input / Process / Output và quy tắc:</b> kg,m; BMI=kg/(m×m); chiều cao phải dương.</p><p><b>Test gợi ý:</b> height=0/âm; weight=0; BMI thập phân.</p><p><b>Hint:</b> Validate trước khi chia.</p></section><section class="practice-card"><div class="practice-title"><h3>Coffee Bill</h3><span>Medium</span></div><p><b>Kiến thức:</b> Số lượng, đơn giá, discount.</p><p><b>Input / Process / Output và quy tắc:</b> subtotal=quantity×unit price; final=subtotal-discount.</p><p><b>Test gợi ý:</b> quantity=0; discount 0%,100%, ngoài miền.</p><p><b>Hint:</b> Nêu quy tắc phần trăm và làm tròn.</p></section><section class="practice-card"><div class="practice-title"><h3>Time Converter</h3><span>Medium</span></div><p><b>Kiến thức:</b> Chia nguyên và modulo.</p><p><b>Input / Process / Output và quy tắc:</b> Input tổng giây không âm; output giờ/phút/giây.</p><p><b>Test gợi ý:</b> 0;59;60;3599;3600.</p><p><b>Hint:</b> Dùng thương và số dư theo từng đơn vị.</p></section><p class='source-note'>Nguồn đặc tả: <a href='https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html'>Java Language Specification §4</a>; <a href='https://eel.is/c++draft/basic.fundamental'>C++ fundamental types</a>; <a href='https://eel.is/c++draft/expr.unary'>C++ sizeof</a>. Kích thước C++ trong cột “thường gặp” không phải bảo đảm cho mọi máy.</p></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="03-operators-conditions">03 - Operators &amp; Conditions</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Dùng arithmetic, comparison và logical operators.</li>
+<li>Viết if/else và else-if.</li>
+<li>Biến business rule thành Boolean expression.</li>
+<li>Nhận diện boundary case.</li>
+</ul>
+<h3 id="mental-model">Mental model</h3>
+<p>Một condition trả về true hoặc false. Nhiều rule có thể nối bằng AND/OR.</p>
+<p>Ví dụ ATM:</p>
+<ul>
+<li>amount &gt; 0</li>
+<li>amount % 50000 == 0</li>
+<li>balance - amount &gt;= 50000</li>
+</ul>
+<p>Rút tiền hợp lệ khi cả ba điều kiện đều đúng.</p>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>Even/Odd dùng <code>%</code>.</li>
+<li>Positive/Negative/Zero.</li>
+<li>Chia hết cho 3, cho 5, hoặc cả hai.</li>
+<li>Adult Checker.</li>
+<li>Grade Classification.</li>
+<li>Largest of Three.</li>
+<li>Ticket Price theo nhóm tuổi/quy tắc đề bài.</li>
+<li>ATM Withdrawal Validator.</li>
+</ol>
+<h3 id="boundary-drill">Boundary drill</h3>
+<p>Với balance = 1,000,000 và minimum remaining = 50,000, kiểm thử:</p>
+<ul>
+<li>0</li>
+<li>50,000</li>
+<li>525,000</li>
+<li>950,000</li>
+<li>1,000,000</li>
+</ul>
+<p>Học viên phải ghi Expected trước khi Run.</p>
+<h3 id="debug-challenge">Debug challenge</h3>
+<p>Cố ý thay <code>&gt;= 50000</code> thành <code>&gt; 50000</code>. Tìm test case phân biệt hai phiên bản và giải thích lỗi.</p><section class="expanded"><h2>Toán tử và điều kiện: biến rule thành biểu thức Boolean</h2><p>Phép số học tạo giá trị; phép so sánh tạo true/false; && nối điều kiện đồng thời, || nối lựa chọn, ! đảo kết quả. && và || có short-circuit. Dùng dấu ngoặc để làm rõ logic.</p>
+<div class="table-wrap"><table><thead><tr><th>Loại</th><th>Toán tử</th><th>Ý nghĩa</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Số học</td><td>+ - * / %</td><td>tính, chia dư</td><td>n%2==0</td></tr><tr><td>So sánh</td><td>== != &lt; &lt;= &gt; &gt;=</td><td>Boolean</td><td>score&gt;=5</td></tr><tr><td>Logic</td><td>&amp;&amp; || !</td><td>ghép/đảo điều kiện</td><td>age&gt;=18 &amp;&amp; hasId</td></tr></tbody></table></div>
+<p>ATM: amount&gt;0, amount%50000==0, balance-amount&gt;=50000. Ba mệnh đề đều phải đúng. Boundary của score≥5 là 4, 5, 6; test đúng ngưỡng mới phân biệt được &gt; với ≥.</p><h3>Thực hành</h3><section class="practice-card"><div class="practice-title"><h3>Even / Odd</h3><span>Easy</span></div><p><b>Kiến thức:</b> Modulo và if/else.</p><p><b>Input / Process / Output và quy tắc:</b> Input n nguyên; output chẵn nếu n%2==0, ngược lại lẻ.</p><p><b>Test gợi ý:</b> 0; số âm; số lẻ.</p><p><b>Hint:</b> Định nghĩa theo phần dư, không dựa vào chuỗi.</p></section><section class="practice-card"><div class="practice-title"><h3>Positive / Negative / Zero</h3><span>Easy</span></div><p><b>Kiến thức:</b> Ba miền không giao nhau.</p><p><b>Input / Process / Output và quy tắc:</b> Input x; output một trong ba nhãn.</p><p><b>Test gợi ý:</b> Âm; 0; dương.</p><p><b>Hint:</b> Xử lý zero riêng.</p></section><section class="practice-card"><div class="practice-title"><h3>Divisible by 3/5</h3><span>Easy</span></div><p><b>Kiến thức:</b> Modulo, AND/OR.</p><p><b>Input / Process / Output và quy tắc:</b> Phân loại cả hai, chỉ 3, chỉ 5, không chia hết.</p><p><b>Test gợi ý:</b> 3;5;15;0;7.</p><p><b>Hint:</b> Nhánh “cả hai” trước hai nhánh riêng.</p></section><section class="practice-card"><div class="practice-title"><h3>Adult / Grade Classifier</h3><span>Medium</span></div><p><b>Kiến thức:</b> Ngưỡng và thứ tự nhánh.</p><p><b>Input / Process / Output và quy tắc:</b> Dùng ngưỡng tuổi/điểm được đề bài cung cấp; output nhóm tương ứng.</p><p><b>Test gợi ý:</b> ngưỡng-1; ngưỡng; ngưỡng+1; ngoài miền.</p><p><b>Hint:</b> Chốt khoảng bao gồm đầu mút.</p></section><section class="practice-card"><div class="practice-title"><h3>Largest of Three</h3><span>Medium</span></div><p><b>Kiến thức:</b> Nhiều so sánh và trường hợp bằng nhau.</p><p><b>Input / Process / Output và quy tắc:</b> Input a,b,c; output max.</p><p><b>Test gợi ý:</b> ba số bằng; hai max bằng; số âm.</p><p><b>Hint:</b> Đối chiếu ứng viên với cả hai số còn lại.</p></section><section class="practice-card"><div class="practice-title"><h3>Ticket Price & ATM Validation</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Nhiều rule và boundary.</p><p><b>Input / Process / Output và quy tắc:</b> Input age/ticket hoặc balance/amount; output giá/kết quả và lý do.</p><p><b>Test gợi ý:</b> mọi ngưỡng; amount=0; không chia hết; số dư còn đúng 50.000.</p><p><b>Hint:</b> Tách validate khỏi cập nhật trạng thái.</p></section><h3>Self-check</h3><ul><li>Diễn đạt Boolean bằng lời.</li><li>Test dưới/đúng/trên ngưỡng.</li><li>Phân biệt = gán và == so sánh.</li></ul></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="04-loops">04 - Loops</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Chọn for/while/do-while phù hợp.</li>
+<li>Dùng counter và accumulator.</li>
+<li>Hiểu break, continue và infinite loop.</li>
+<li>Trace từng iteration.</li>
+</ul>
+<h3 id="khi-n-o-d-ng">Khi nào dùng</h3>
+<ul>
+<li>Biết trước số lần lặp: thường bắt đầu với <code>for</code>.</li>
+<li>Lặp đến khi điều kiện thay đổi: thường dùng <code>while</code>.</li>
+<li>Cần chạy ít nhất một lần: cân nhắc <code>do-while</code>.</li>
+</ul>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>In 1 -&gt; N.</li>
+<li>Tính tổng 1 -&gt; N.</li>
+<li>Bảng cửu chương.</li>
+<li>Đếm số chẵn/lẻ từ 1 -&gt; N.</li>
+<li>Factorial.</li>
+<li>Digit Sum.</li>
+<li>Password Retry tối đa 3 lần.</li>
+<li>Number Guessing mini-game.</li>
+<li>ATM menu chạy đến khi chọn Exit.</li>
+</ol>
+<h3 id="trace-exercise">Trace exercise</h3>
+<p>Với N=5, tạo bảng <code>iteration | i | sum before | sum after</code> cho chương trình tính tổng.</p>
+<h3 id="debug-labs">Debug labs</h3>
+<ul>
+<li>Quên tăng counter.</li>
+<li>Điều kiện <code>i &lt;= n</code> vs <code>i &lt; n</code>.</li>
+<li>Reset accumulator bên trong loop.</li>
+<li>Infinite loop.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Menu console cho phép cộng/trừ/nhân/chia nhiều lần và chỉ dừng khi user chọn Exit.</p><section class="expanded"><h2>Vòng lặp: theo dõi trạng thái qua từng lượt</h2><p>Loop có khởi tạo, điều kiện tiếp tục và cập nhật tiến tới dừng. Counter đếm; accumulator gom kết quả. Với sum 1..N, sum bắt đầu bằng 0 và chỉ reset một lần trước loop.</p>
+<pre><code>sum = 0
+for i from 1 through N:
+    sum = sum + i
+print sum</code></pre><p>N=4 tạo trạng thái: (1,1), (2,3), (3,6), (4,10), theo thứ tự (i,sum). for phù hợp số lượt biết trước; while lặp đến khi điều kiện đổi; do-while chạy ít nhất một lượt.</p><h3>Thực hành</h3><section class="practice-card"><div class="practice-title"><h3>In 1..N / Sum 1..N</h3><span>Easy</span></div><p><b>Kiến thức:</b> Counter, accumulator.</p><p><b>Input / Process / Output và quy tắc:</b> Input N; output dãy hoặc tổng; nêu rõ N=0 có hợp lệ không.</p><p><b>Test gợi ý:</b> N=0;1;5.</p><p><b>Hint:</b> Trace số vòng lặp; đối chiếu tổng bằng công thức.</p></section><section class="practice-card"><div class="practice-title"><h3>Bảng cửu chương / Đếm chẵn lẻ</h3><span>Easy</span></div><p><b>Kiến thức:</b> Range và if trong loop.</p><p><b>Input / Process / Output và quy tắc:</b> Input n hoặc N; output bảng 1..10 hoặc hai số đếm.</p><p><b>Test gợi ý:</b> N=1;2;0; kiểm tra chẵn+lẻ=N.</p><p><b>Hint:</b> Chốt đầu-cuối có được tính không.</p></section><section class="practice-card"><div class="practice-title"><h3>Factorial / Digit Sum</h3><span>Medium</span></div><p><b>Kiến thức:</b> Accumulator; modulo; chia nguyên.</p><p><b>Input / Process / Output và quy tắc:</b> n>=0 → n!; hoặc cộng các chữ số.</p><p><b>Test gợi ý:</b> 0!=1;1;5;0;123; số âm theo rule.</p><p><b>Hint:</b> Factorial nhân từ 1; digit sum bỏ từng chữ số.</p></section><section class="practice-card"><div class="practice-title"><h3>Password Retry / Guessing</h3><span>Medium</span></div><p><b>Kiến thức:</b> Giới hạn lượt và điều kiện dừng.</p><p><b>Input / Process / Output và quy tắc:</b> Tối đa 3 lần thử hoặc dừng khi đoán đúng.</p><p><b>Test gợi ý:</b> đúng lần đầu/cuối; sai hết; không có lượt 4.</p><p><b>Hint:</b> Tăng counter nhất quán mỗi lần thử.</p></section><section class="practice-card"><div class="practice-title"><h3>ATM / Calculator Menu</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Loop trạng thái, validation, Exit.</p><p><b>Input / Process / Output và quy tắc:</b> Xử lý lựa chọn tới khi Exit; output balance/kết quả.</p><p><b>Test gợi ý:</b> Exit ngay; lựa chọn lạ; chia 0; giao dịch invalid không đổi số dư.</p><p><b>Hint:</b> Mỗi vòng: show→read→process→continue/stop.</p></section><h3>Debug bằng trace</h3><p>Ghi iteration, counter, condition, accumulator trước/sau. Tìm trạng thái đầu tiên lệch; kiểm tra i&lt;n so với i&lt;=n và vị trí cập nhật.</p></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="05-functions-decomposition">05 - Functions &amp; Decomposition</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Hiểu parameter, argument và return value.</li>
+<li>Dùng void khi không cần trả giá trị.</li>
+<li>Tách chương trình thành các trách nhiệm nhỏ.</li>
+<li>Hiểu local scope.</li>
+</ul>
+<h3 id="decomposition-rule">Decomposition rule</h3>
+<p>Một function nên có một trách nhiệm rõ ràng và tên mô tả được hành động.</p>
+<h3 id="practice">Practice</h3>
+<ol>
+<li><code>sum(a,b)</code>.</li>
+<li><code>max(a,b)</code>.</li>
+<li><code>isEven(n)</code>.</li>
+<li><code>calculateBMI(weight,height)</code>.</li>
+<li><code>calculateGrade(score)</code>.</li>
+<li><code>isValidAmount(amount)</code>.</li>
+<li><code>canWithdraw(balance,amount)</code>.</li>
+<li><code>withdraw</code>, <code>deposit</code>, <code>showBalance</code>.</li>
+</ol>
+<h3 id="refactoring-lab">Refactoring lab</h3>
+<p>Cho một chương trình ATM viết toàn bộ trong main. Học viên đánh dấu các nhóm trách nhiệm, sau đó tách thành function mà không thay đổi business logic.</p>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Quên return.</li>
+<li>Return sai type.</li>
+<li>Nhầm parameter và argument.</li>
+<li>Mong local variable tồn tại ngoài function.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Viết calculator trong đó mỗi operation là một function riêng.</p><section class="expanded"><h2>Hàm: một hợp đồng nhỏ cho mỗi trách nhiệm</h2><p>Function nhận input qua parameter, xử lý một trách nhiệm và có thể trả output. Parameter là tên trong khai báo; argument là giá trị khi gọi. return type phải khớp kết quả; void không trả giá trị.</p>
+<pre><code>double rectangleArea(double length, double width) {
+    return length * width;
+}</code></pre><p>Primitive truyền theo value trong C++ và Java: thay parameter không tự sửa biến số của caller. Local variable chỉ dùng trong scope khai báo. Tách validate, tính toán và hiển thị để logic có thể kiểm thử độc lập.</p><h3>Thực hành theo contract</h3><section class="practice-card"><div class="practice-title"><h3>sum(a,b), max(a,b)</h3><span>Easy</span></div><p><b>Kiến thức:</b> Parameter và return.</p><p><b>Input / Process / Output và quy tắc:</b> Nhận hai số; trả tổng hoặc lớn nhất; xác định behavior khi bằng nhau.</p><p><b>Test gợi ý:</b> âm; dương; bằng; gần giới hạn.</p><p><b>Hint:</b> Viết input/output contract.</p></section><section class="practice-card"><div class="practice-title"><h3>isEven, calculateBMI</h3><span>Easy</span></div><p><b>Kiến thức:</b> Boolean và validation.</p><p><b>Input / Process / Output và quy tắc:</b> isEven trả true/false; BMI trả kg/m² với height>0.</p><p><b>Test gợi ý:</b> n=0/âm; height=0/âm.</p><p><b>Hint:</b> Không in từ hàm predicate; chặn mẫu số 0.</p></section><section class="practice-card"><div class="practice-title"><h3>calculateGrade, isValidAmount</h3><span>Medium</span></div><p><b>Kiến thức:</b> Nhánh và rule.</p><p><b>Input / Process / Output và quy tắc:</b> Trả grade theo ngưỡng hoặc Boolean hợp lệ theo đặc tả.</p><p><b>Test gợi ý:</b> mỗi boundary và ngoài miền.</p><p><b>Hint:</b> Không tự đặt ngưỡng khi đề chưa nêu.</p></section><section class="practice-card"><div class="practice-title"><h3>canWithdraw / withdraw / deposit</h3><span>Medium</span></div><p><b>Kiến thức:</b> Tách kiểm tra khỏi cập nhật state.</p><p><b>Input / Process / Output và quy tắc:</b> canWithdraw chỉ kiểm tra; transaction đổi balance khi hợp lệ.</p><p><b>Test gợi ý:</b> invalid amount; còn đúng min; nạp 0.</p><p><b>Hint:</b> Chỉ cập nhật sau khi validate pass.</p></section><section class="practice-card"><div class="practice-title"><h3>Refactor ATM / Calculator</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Phân rã không đổi hành vi.</p><p><b>Input / Process / Output và quy tắc:</b> Tách menu/input/operation/output thành hàm dễ đọc.</p><p><b>Test gợi ý:</b> So sánh cùng regression inputs trước/sau.</p><p><b>Hint:</b> Refactor từng hàm và chạy lại tests.</p></section><h3>Checklist</h3><ul><li>Một trách nhiệm mỗi function.</li><li>Tên nói rõ hành động/kết quả.</li><li>Có test cho return và invalid input.</li></ul></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="06-arrays-strings">06 - Arrays &amp; Strings</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Hiểu index và traversal.</li>
+<li>Search, sum, min, max, average.</li>
+<li>Xử lý chuỗi cơ bản.</li>
+<li>Kết hợp array + loop + function.</li>
+</ul>
+<h3 id="concepts">Concepts</h3>
+<p>Array lưu nhiều giá trị cùng loại. Index thông thường bắt đầu từ 0. Học viên cần đặc biệt chú ý điều kiện biên khi truy cập array.</p>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>Nhập N điểm.</li>
+<li>Sum/Average.</li>
+<li>Min/Max.</li>
+<li>Count Pass/Fail.</li>
+<li>Linear Search.</li>
+<li>Reverse Array.</li>
+<li>Đếm ký tự trong String.</li>
+<li>Tìm tên/ID sinh viên.</li>
+</ol>
+<h3 id="testing-focus">Testing focus</h3>
+<ul>
+<li>Array rỗng nếu thiết kế cho phép.</li>
+<li>Một phần tử.</li>
+<li>Nhiều phần tử bằng nhau.</li>
+<li>Search không thấy.</li>
+<li>First/last index.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Tạo chương trình thống kê điểm: average, min, max, số pass/fail và tìm điểm cụ thể.</p><section class="expanded"><h2>Mảng và chuỗi: dãy dữ liệu, index và điều kiện biên</h2><p>Mảng có N phần tử thường dùng index 0..N-1. Phần tử thứ k ở index k-1. Truy cập ngoài miền là lỗi; C++ built-in array không tự kiểm tra biên. String có độ dài thay đổi; byte/code unit không nhất thiết bằng ký tự nhìn thấy.</p>
+<pre><code>scores = [8, 7, 9]
+index    0  1  2
+count = 3; last index = count - 1</code></pre><p>Traversal duyệt từng phần tử. Sum khởi tạo 0; min/max nên khởi tạo từ phần tử đầu. Average phải xử lý list rỗng trước khi chia. Linear search trả vị trí đầu hoặc not-found theo contract.</p><h3>Thực hành</h3><section class="practice-card"><div class="practice-title"><h3>Nhập N điểm / Sum-Average</h3><span>Easy</span></div><p><b>Kiến thức:</b> Traversal và accumulator.</p><p><b>Input / Process / Output và quy tắc:</b> Input N điểm; output tổng/trung bình; N=0 phải định nghĩa.</p><p><b>Test gợi ý:</b> N=1; nhiều; N=0; số thập phân.</p><p><b>Hint:</b> Chia double khi cần phần lẻ.</p></section><section class="practice-card"><div class="practice-title"><h3>Min-Max / Pass-Fail Count</h3><span>Easy</span></div><p><b>Kiến thức:</b> So sánh và đếm.</p><p><b>Input / Process / Output và quy tắc:</b> Output min,max, số pass/fail theo ngưỡng đã nêu.</p><p><b>Test gợi ý:</b> 1 phần tử; tất cả pass/fail; đúng threshold; rỗng.</p><p><b>Hint:</b> Min/max từ phần tử đầu; xác định > hay >=.</p></section><section class="practice-card"><div class="practice-title"><h3>Linear Search / Reverse Array</h3><span>Medium</span></div><p><b>Kiến thức:</b> Index và thứ tự.</p><p><b>Input / Process / Output và quy tắc:</b> Tìm vị trí hoặc đảo thứ tự.</p><p><b>Test gợi ý:</b> đầu/cuối; trùng; không thấy; 1 phần tử; rỗng.</p><p><b>Hint:</b> Quy định index 0-based hay vị trí 1-based.</p></section><section class="practice-card"><div class="practice-title"><h3>Character Count / Find Student</h3><span>Medium</span></div><p><b>Kiến thức:</b> String và equality.</p><p><b>Input / Process / Output và quy tắc:</b> Đếm theo quy ước hoặc tìm ID/name.</p><p><b>Test gợi ý:</b> chuỗi rỗng; dấu cách; hoa/thường; ID trùng.</p><p><b>Hint:</b> Đọc full line khi tên chứa dấu cách.</p></section><section class="practice-card"><div class="practice-title"><h3>Score Statistics</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Array+loop+function.</p><p><b>Input / Process / Output và quy tắc:</b> avg,min,max,pass/fail,search cùng dữ liệu.</p><p><b>Test gợi ý:</b> rỗng; một; hòa; boundary pass; không thấy.</p><p><b>Hint:</b> Tách thống kê thành hàm nhỏ.</p></section></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="07-problem-solving-pseudocode-flowchart">07 - Problem Solving, Pseudocode &amp; Flowchart</h2>
+<h3 id="framework-b-t-bu-c">Framework bắt buộc</h3>
+<ol>
+<li>Đọc đề và gạch danh từ/động từ quan trọng.</li>
+<li>Xác định Input.</li>
+<li>Xác định Expected Output.</li>
+<li>Liệt kê Rules/Constraints.</li>
+<li>Làm một ví dụ bằng tay.</li>
+<li>Nghĩ edge/boundary cases.</li>
+<li>Viết pseudocode.</li>
+<li>Vẽ flowchart nếu decision/process phức tạp.</li>
+<li>Code.</li>
+<li>Test và giải thích.</li>
+</ol>
+<h3 id="flowchart-symbols-c-b-n">Flowchart symbols cơ bản</h3>
+<ul>
+<li>Start/End: điểm bắt đầu/kết thúc.</li>
+<li>Input/Output: nhận hoặc hiển thị dữ liệu.</li>
+<li>Process: phép tính/thao tác.</li>
+<li>Decision: nhánh Yes/No.</li>
+</ul>
+<h3 id="practice-a-coffee-shop">Practice A - Coffee Shop</h3>
+<p>Coffee 25,000; Milk Coffee 30,000; Tea 20,000. Nếu tổng số món &gt;= 5 thì giảm 10%.</p>
+<p>Không code ngay. Học viên phải nộp IPO, rules, 3 examples, pseudocode, flowchart và test cases trước.</p>
+<h3 id="practice-b-parking-fee">Practice B - Parking Fee</h3>
+<p>Tạo yêu cầu giả lập có các mốc giờ. Học viên phải làm rõ boundary của từng mốc trước khi code.</p>
+<h3 id="challenge">Challenge</h3>
+<p>Nhận một đề bài mô tả bằng văn xuôi và tự chuyển thành specification ngắn gồm Input, Output, Rules, Constraints, Pseudocode và Tests.</p><section class="expanded"><h2>Giải bài: đặc tả trước, cú pháp sau</h2><p>Đọc động từ/danh từ; xác định Input, Output, Rules, Constraints; làm ví dụ tay; tìm boundary; viết pseudocode; code và test. Flowchart giúp nhìn nhánh/loop; pseudocode giúp kiểm tra thuật toán độc lập ngôn ngữ.</p>
+<h3>Worked example: Coffee Shop</h3><ul><li>Input: số lượng coffee, milk coffee, tea.</li><li>Process: subtotal=coffee×25.000+milk×30.000+tea×20.000; count=tổng món; nếu count≥5 giảm 10%.</li><li>Output: subtotal, discount, total.</li><li>Constraint: quantity không âm; nêu chính sách đơn hàng rỗng/làm tròn.</li></ul><pre><code>IF any quantity &lt; 0: reject
+subtotal = sum(quantity * unitPrice)
+IF totalItems &gt;= 5: discount = subtotal * 0.10
+ELSE: discount = 0
+PRINT subtotal, discount, subtotal - discount</code></pre><p>2 coffee + 3 tea: subtotal 110.000; đúng ngưỡng 5 nên discount 11.000, total 99.000. Đây là test boundary quan trọng.</p><h3>Thực hành</h3><section class="practice-card"><div class="practice-title"><h3>Coffee Shop Discount</h3><span>Medium</span></div><p><b>Kiến thức:</b> Business rule và tính theo dòng.</p><p><b>Input / Process / Output và quy tắc:</b> Input quantity từng món; output subtotal/discount/total; giảm 10% khi tổng món>=5.</p><p><b>Test gợi ý:</b> 4 món;5;6;0;quantity âm.</p><p><b>Hint:</b> Không nhầm tổng số món và tổng tiền.</p></section><section class="practice-card"><div class="practice-title"><h3>Parking Fee</h3><span>Medium</span></div><p><b>Kiến thức:</b> Khoảng giờ và mốc boundary.</p><p><b>Input / Process / Output và quy tắc:</b> Input thời điểm vào/ra và biểu phí; output phí.</p><p><b>Test gợi ý:</b> đúng trước/đúng/sau mốc; qua ngày; ra trước vào.</p><p><b>Hint:</b> Hỏi rõ block lẻ tính thế nào.</p></section><section class="practice-card"><div class="practice-title"><h3>Văn xuôi thành specification</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Phân tách IPO, rule, edge cases.</p><p><b>Input / Process / Output và quy tắc:</b> Viết spec ngắn, pseudocode và tests cho một yêu cầu.</p><p><b>Test gợi ý:</b> normal; boundary; invalid.</p><p><b>Hint:</b> Chưa code khi hai người hiểu spec khác nhau.</p></section></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="08-debugging-testing-fundamentals">08 - Debugging &amp; Testing Fundamentals</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Phân biệt compile/syntax, runtime và logic errors.</li>
+<li>So sánh Expected với Actual.</li>
+<li>Tạo normal, invalid và boundary tests.</li>
+<li>Debug có phương pháp.</li>
+</ul>
+<h3 id="debug-workflow">Debug workflow</h3>
+<ol>
+<li>Reproduce.</li>
+<li>Ghi Input.</li>
+<li>Ghi Expected.</li>
+<li>Ghi Actual.</li>
+<li>Thu hẹp vùng lỗi.</li>
+<li>Trace biến/condition.</li>
+<li>Đưa ra một giả thuyết.</li>
+<li>Sửa tối thiểu.</li>
+<li>Retest case lỗi.</li>
+<li>Chạy lại cases liên quan.</li>
+</ol>
+<h3 id="bug-labs">Bug labs</h3>
+<ol>
+<li>Missing semicolon/bracket.</li>
+<li>Assignment vs comparison.</li>
+<li>Integer division.</li>
+<li>Infinite loop.</li>
+<li>Off-by-one.</li>
+<li>Array index.</li>
+<li>ATM boundary <code>&lt;</code> vs <code>&lt;=</code>.</li>
+<li>Function trả sai giá trị.</li>
+</ol>
+<h3 id="test-case-template">Test-case template</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>ID</th>
+<th>Input</th>
+<th>Expected</th>
+<th>Actual</th>
+<th>Result</th>
+<th>Note</th>
+</tr></thead><tbody>
+</tbody></table></div>
+<h3 id="rule">Rule</h3>
+<p>Không sửa code chỉ vì "trông có vẻ sai". Trước hết phải tạo input tái hiện lỗi và Expected rõ ràng.</p>
+<h3 id="challenge">Challenge</h3>
+<p>Nhận một chương trình có 3 lỗi thuộc 3 loại khác nhau. Lập bug notes và test chứng minh từng bản sửa.</p><section class="expanded"><h2>Debug và test: bằng chứng thay cho phỏng đoán</h2><p>Compile/syntax error chặn build; runtime error xảy ra khi chạy; logic error cho kết quả sai. Quy trình: tái hiện, ghi input/expected/actual, khoanh vùng, trace, nêu giả thuyết, sửa nhỏ, retest và regression.</p>
+<h3>Phân loại test</h3><ul><li>Normal: input thường gặp, hợp lệ.</li><li>Boundary: ngay dưới/tại/trên ngưỡng.</li><li>Invalid: ngoài miền.</li><li>Structure: list rỗng, một phần tử, trùng lặp, không tìm thấy.</li><li>Regression: chạy lại case cũ sau khi sửa.</li></ul><p>Expected phải tính từ requirement độc lập, không chép output của code nghi sai.</p><h3>Bug labs có phân tích</h3><section class="practice-card"><div class="practice-title"><h3>Assignment vs comparison</h3><span>Easy</span></div><p><b>Kiến thức:</b> Đọc condition và diagnostics.</p><p><b>Input / Process / Output và quy tắc:</b> Tái hiện nhầm gán/so sánh; output cần phân biệt hai hành vi.</p><p><b>Test gợi ý:</b> input làm condition true và false.</p><p><b>Hint:</b> Kiểm tra toán tử, kiểu và ngôn ngữ cụ thể.</p></section><section class="practice-card"><div class="practice-title"><h3>Integer division / Off-by-one</h3><span>Medium</span></div><p><b>Kiến thức:</b> Kiểu số và loop boundary.</p><p><b>Input / Process / Output và quy tắc:</b> Tái hiện mất phần lẻ hoặc thiếu/thừa phần tử.</p><p><b>Test gợi ý:</b> 5/2; N=0; N=1; cuối dãy.</p><p><b>Hint:</b> Tìm trạng thái đầu tiên sai trong trace.</p></section><section class="practice-card"><div class="practice-title"><h3>Infinite loop / Array index</h3><span>Medium</span></div><p><b>Kiến thức:</b> Progress invariant và index bounds.</p><p><b>Input / Process / Output và quy tắc:</b> Sửa loop không dừng hoặc access ngoài 0..N-1.</p><p><b>Test gợi ý:</b> array 0/1 phần tử; chỉ số cuối.</p><p><b>Hint:</b> Chứng minh counter luôn tiến tới điểm dừng.</p></section><section class="practice-card"><div class="practice-title"><h3>ATM boundary / Wrong return</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Test phân biệt và function contract.</p><p><b>Input / Process / Output và quy tắc:</b> Tìm input phân biệt < với <= hoặc return sai.</p><p><b>Test gợi ý:</b> balance còn đúng min; ngay dưới/trên ngưỡng.</p><p><b>Hint:</b> Chọn test nhỏ nhất làm hai bản khác output.</p></section></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="09-c-vs-java-side-by-side">09 - C++ vs Java Side by Side</h2>
+<h3 id="m-c-ti-u">Mục tiêu</h3>
+<p>Học viên nhìn thấy rằng algorithm không phụ thuộc ngôn ngữ, nhưng syntax/runtime có thể khác.</p>
+<h3 id="so-s-nh-c-n-h-c">So sánh cần học</h3>
+<ul>
+<li>Program entry point.</li>
+<li>Console input/output.</li>
+<li>Variables/data types.</li>
+<li>if/else.</li>
+<li>for/while.</li>
+<li>Functions/methods cơ bản.</li>
+<li>Arrays/string.</li>
+</ul>
+<h3 id="exercise-pattern">Exercise pattern</h3>
+<p>Cho pseudocode trước:</p>
+<pre><code class="language-text">INPUT score
+IF score &gt;= 5
+    PRINT PASS
+ELSE
+    PRINT FAIL</code></pre>
+<p>Sau đó:</p>
+<ol>
+<li>Implement C++.</li>
+<li>Implement Java.</li>
+<li>Chạy cùng test data.</li>
+<li>So sánh syntax.</li>
+<li>Trả lời: logic có thay đổi không?</li>
+</ol>
+<h3 id="translation-drills">Translation drills</h3>
+<ul>
+<li>Even/Odd.</li>
+<li>Grade Classification.</li>
+<li>Sum 1..N.</li>
+<li>isEven function.</li>
+<li>Average array.</li>
+</ul>
+<h3 id="kh-ng-thu-c-ph-m-vi">Không thuộc phạm vi</h3>
+<p>Templates nâng cao, memory management chuyên sâu, Java framework, concurrency và advanced OOP để dành cho khóa tiếp theo.</p><section class="expanded"><h2>Một thuật toán, hai cách biểu diễn</h2><p>Viết pseudocode và test chung rồi cài bằng C++/Java. So sánh thuật toán trước cú pháp. Với cùng input, hai chương trình cần cùng output và boundary behavior.</p>
+<pre><code>// C++
+int score; std::cin &gt;&gt; score;
+if (score &gt;= 5) std::cout &lt;&lt; "PASS\n";
+else std::cout &lt;&lt; "FAIL\n";
+
+// Java
+int score = in.nextInt();
+if (score &gt;= 5) System.out.println("PASS");
+else System.out.println("FAIL");</code></pre><p>Logic giống nhau; khác nhau ở cú pháp I/O, cấu trúc class/method và quy trình thực thi.</p><h3>Translation drills</h3><section class="practice-card"><div class="practice-title"><h3>Even/Odd và Sum 1..N</h3><span>Easy</span></div><p><b>Kiến thức:</b> Modulo, loop.</p><p><b>Input / Process / Output và quy tắc:</b> Cùng pseudocode, triển khai hai ngôn ngữ; output format giống nhau.</p><p><b>Test gợi ý:</b> n=0; âm; N=1; N=0.</p><p><b>Hint:</b> Dùng cùng tên biến/test.</p></section><section class="practice-card"><div class="practice-title"><h3>Grade và isEven</h3><span>Medium</span></div><p><b>Kiến thức:</b> Nhánh, method/function, return.</p><p><b>Input / Process / Output và quy tắc:</b> Áp dụng cùng ngưỡng trong cả hai chương trình.</p><p><b>Test gợi ý:</b> ngưỡng-1/đúng/+1.</p><p><b>Hint:</b> Đừng để khác biệt hiển thị che logic.</p></section><section class="practice-card"><div class="practice-title"><h3>Average array</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Array và phép chia thực.</p><p><b>Input / Process / Output và quy tắc:</b> Tính trung bình; xử lý list rỗng nhất quán.</p><p><b>Test gợi ý:</b> một phần tử; số lẻ; N=0.</p><p><b>Hint:</b> Ép sang double trước phép chia nguyên.</p></section></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="10-atm-case-study">10 - ATM Case Study</h2>
+<h3 id="m-c-ti-u">Mục tiêu</h3>
+<p>Dùng một bài toán duy nhất để kết nối variables, operators, conditions, loops, functions, testing và debugging.</p>
+<h3 id="simplified-rules">Simplified rules</h3>
+<ul>
+<li><code>amount &gt; 0</code></li>
+<li><code>amount % 50000 == 0</code></li>
+<li>Sau giao dịch <code>balance &gt;= 50000</code></li>
+</ul>
+<p>Đây là mô phỏng học tập, không phải đặc tả nghiệp vụ ATM thực tế.</p>
+<h3 id="stage-1-expression">Stage 1 - Expression</h3>
+<p>Chỉ viết và đánh giá từng Boolean expression.</p>
+<h3 id="stage-2-condition">Stage 2 - Condition</h3>
+<p>Nếu tất cả rules đúng thì tính new balance, ngược lại in lý do không hợp lệ.</p>
+<h3 id="stage-3-testing">Stage 3 - Testing</h3>
+<p>Với balance 1,000,000, test 0; 50,000; 525,000; 950,000; 1,000,000.</p>
+<h3 id="stage-4-functions">Stage 4 - Functions</h3>
+<p>Tách <code>isValidAmount</code>, <code>canWithdraw</code>, <code>withdraw</code>, <code>deposit</code>, <code>showBalance</code>.</p>
+<h3 id="stage-5-loop-menu">Stage 5 - Loop/Menu</h3>
+<pre><code class="language-text">1. Check Balance
+2. Withdraw
+3. Deposit
+0. Exit</code></pre>
+<h3 id="stage-6-defect-injection">Stage 6 - Defect injection</h3>
+<p>Chủ động tạo các lỗi:</p>
+<ul>
+<li><code>&lt;</code> thay vì <code>&lt;=</code> hoặc ngược lại theo rule.</li>
+<li>Bỏ modulo validation.</li>
+<li>Trừ balance trước khi validate.</li>
+<li>Menu không exit.</li>
+</ul>
+<p>Học viên phải tạo test chứng minh lỗi trước khi sửa.</p>
+<h3 id="completion-evidence">Completion evidence</h3>
+<ul>
+<li>Pseudocode.</li>
+<li>Flowchart.</li>
+<li>C++ implementation.</li>
+<li>Java implementation.</li>
+<li>Test table.</li>
+<li>Giải thích một boundary defect.</li>
+</ul><section class="expanded"><h2>ATM: mô hình trạng thái và giao dịch</h2><p>Bài mô phỏng học tập, không phải quy trình ngân hàng thật. Trạng thái là balance. Chỉ cập nhật sau khi amount hợp lệ.</p>
+<h3>Rule rút tiền</h3><ol><li>amount&gt;0.</li><li>amount chia hết cho 50.000.</li><li>balance-amount≥50.000.</li></ol><div class="table-wrap"><table><thead><tr><th>Amount khi balance=1.000.000</th><th>Kết quả</th><th>Lý do</th></tr></thead><tbody><tr><td>0</td><td>Từ chối</td><td>không dương</td></tr><tr><td>50.000</td><td>Chấp nhận</td><td>còn 950.000</td></tr><tr><td>525.000</td><td>Từ chối</td><td>không chia hết</td></tr><tr><td>950.000</td><td>Chấp nhận</td><td>còn đúng 50.000</td></tr><tr><td>1.000.000</td><td>Từ chối</td><td>còn 0</td></tr></tbody></table></div><pre><code>IF amount &lt;= 0: reject
+ELSE IF amount % 50000 != 0: reject
+ELSE IF balance - amount &lt; 50000: reject
+ELSE: update balance and accept</code></pre><p>Không trừ tiền trước khi validate. Sau khi thêm menu, test Exit ngay, lựa chọn sai, nạp 0 và mọi test rút ở trên.</p></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="11-practice-bank">11 - Practice Bank</h2>
+<h3 id="quy-t-c">Quy tắc</h3>
+<p>Mỗi topic nên có 3 Easy, 2 Medium, 1 Challenge. Mỗi bài có tối thiểu 3 tests khi phù hợp và một boundary test nếu có condition.</p>
+<h3 id="easy">Easy</h3>
+<ol>
+<li>Hello World.</li>
+<li>Personal Information.</li>
+<li>Age Calculator.</li>
+<li>Rectangle.</li>
+<li>Temperature Converter.</li>
+<li>BMI.</li>
+<li>Even/Odd.</li>
+<li>Positive/Negative/Zero.</li>
+<li>Sum 1..N.</li>
+<li>Multiplication Table.</li>
+</ol>
+<h3 id="medium">Medium</h3>
+<ol>
+<li>Coffee Bill.</li>
+<li>Grade Classifier.</li>
+<li>Largest of Three.</li>
+<li>Divisible by 3/5.</li>
+<li>Factorial.</li>
+<li>Digit Sum.</li>
+<li>Password Retry.</li>
+<li>Min/Max array.</li>
+<li>Score statistics.</li>
+<li>Linear Search.</li>
+</ol>
+<h3 id="challenge">Challenge</h3>
+<ol>
+<li>Ticket Pricing Rules.</li>
+<li>Simple Electricity Bill.</li>
+<li>Parking Fee.</li>
+<li>Number Guessing Game.</li>
+<li>Menu Calculator.</li>
+<li>ATM Validator.</li>
+<li>ATM Menu.</li>
+<li>Student Statistics.</li>
+<li>Student Search.</li>
+<li>Student Management Console.</li>
+</ol>
+<h3 id="practice-output-template">Practice output template</h3>
+<ul>
+<li>Problem</li>
+<li>Difficulty / Estimated time</li>
+<li>Concepts</li>
+<li>Input / Output</li>
+<li>Rules / Constraints</li>
+<li>Sample</li>
+<li>Student IPO</li>
+<li>Pseudocode</li>
+<li>Predict Before Run</li>
+<li>Tests</li>
+<li>Hint 1</li>
+<li>Hint 2</li>
+<li>C++ Solution</li>
+<li>Java Solution</li>
+<li>Explanation</li>
+<li>Common mistakes</li>
+<li>Extension</li>
+<li>Self-check</li>
+</ul><section class="expanded"><h2>30 bài thực hành: phân tích đề, IPO, quy tắc và test</h2><p>Mỗi thẻ giúp hiểu yêu cầu trước khi viết code. Tự bổ sung pseudocode, ví dụ tính tay, predicted output, test invalid/boundary và chỉ xem đáp án sau khi đã thử.</p><div class="practice-bank"><section class="practice-card"><div class="practice-title"><h3>01 Hello World</h3><span>Easy</span></div><p><b>Kiến thức:</b> Output</p><p><b>Input / Process / Output và quy tắc:</b> Không input; in một dòng chính xác.</p><p><b>Test gợi ý:</b> hoa/thường; dòng thừa</p><p><b>Hint:</b> Chốt exact output.</p></section><section class="practice-card"><div class="practice-title"><h3>02 Personal Information</h3><span>Easy</span></div><p><b>Kiến thức:</b> String/format</p><p><b>Input / Process / Output và quy tắc:</b> Tên, thành phố, mục tiêu → ba dòng có nhãn.</p><p><b>Test gợi ý:</b> tên nhiều từ; rỗng</p><p><b>Hint:</b> Thiết kế format.</p></section><section class="practice-card"><div class="practice-title"><h3>03 Age Calculator</h3><span>Easy</span></div><p><b>Kiến thức:</b> Integer/subtract</p><p><b>Input / Process / Output và quy tắc:</b> Năm hiện tại-trừ-năm sinh; tuổi theo năm.</p><p><b>Test gợi ý:</b> cùng năm; năm tương lai</p><p><b>Hint:</b> Nêu chưa xét ngày sinh.</p></section><section class="practice-card"><div class="practice-title"><h3>04 Rectangle</h3><span>Easy</span></div><p><b>Kiến thức:</b> Formula/unit</p><p><b>Input / Process / Output và quy tắc:</b> length,width → area và perimeter.</p><p><b>Test gợi ý:</b> vuông; 0/âm; thập phân</p><p><b>Hint:</b> Tách đơn vị.</p></section><section class="practice-card"><div class="practice-title"><h3>05 Temperature</h3><span>Easy</span></div><p><b>Kiến thức:</b> Real arithmetic</p><p><b>Input / Process / Output và quy tắc:</b> C → F=C×9/5+32.</p><p><b>Test gợi ý:</b> 0;100;-40</p><p><b>Hint:</b> Tránh chia nguyên.</p></section><section class="practice-card"><div class="practice-title"><h3>06 BMI</h3><span>Easy</span></div><p><b>Kiến thức:</b> Real/validation</p><p><b>Input / Process / Output và quy tắc:</b> kg,m → kg/m²; height>0.</p><p><b>Test gợi ý:</b> height=0; weight âm</p><p><b>Hint:</b> Validate trước chia.</p></section><section class="practice-card"><div class="practice-title"><h3>07 Even/Odd</h3><span>Easy</span></div><p><b>Kiến thức:</b> Modulo/branch</p><p><b>Input / Process / Output và quy tắc:</b> integer → chẵn/lẻ.</p><p><b>Test gợi ý:</b> 0; âm; lẻ</p><p><b>Hint:</b> n%2.</p></section><section class="practice-card"><div class="practice-title"><h3>08 Sign</h3><span>Easy</span></div><p><b>Kiến thức:</b> Mutually exclusive conditions</p><p><b>Input / Process / Output và quy tắc:</b> x → positive/negative/zero.</p><p><b>Test gợi ý:</b> âm;0;dương</p><p><b>Hint:</b> Ba miền rời nhau.</p></section><section class="practice-card"><div class="practice-title"><h3>09 Sum 1..N</h3><span>Easy</span></div><p><b>Kiến thức:</b> Loop/accumulator</p><p><b>Input / Process / Output và quy tắc:</b> N → tổng theo miền đã nêu.</p><p><b>Test gợi ý:</b> 0;1;5</p><p><b>Hint:</b> Trace sum.</p></section><section class="practice-card"><div class="practice-title"><h3>10 Multiplication Table</h3><span>Easy</span></div><p><b>Kiến thức:</b> Counter/format</p><p><b>Input / Process / Output và quy tắc:</b> n → n×1..10.</p><p><b>Test gợi ý:</b> n=0; đủ 10 dòng</p><p><b>Hint:</b> Kiểm tra cận loop.</p></section><section class="practice-card"><div class="practice-title"><h3>11 Coffee Bill</h3><span>Medium</span></div><p><b>Kiến thức:</b> Aggregation/money</p><p><b>Input / Process / Output và quy tắc:</b> items,qty,price → subtotal/total.</p><p><b>Test gợi ý:</b> 0; nhiều dòng; discount</p><p><b>Hint:</b> Tính từng dòng.</p></section><section class="practice-card"><div class="practice-title"><h3>12 Grade</h3><span>Medium</span></div><p><b>Kiến thức:</b> Ranges</p><p><b>Input / Process / Output và quy tắc:</b> score → grade theo bảng rule.</p><p><b>Test gợi ý:</b> threshold-1/đúng/+1</p><p><b>Hint:</b> Không tự đặt ngưỡng.</p></section><section class="practice-card"><div class="practice-title"><h3>13 Largest Three</h3><span>Medium</span></div><p><b>Kiến thức:</b> Comparisons/tie</p><p><b>Input / Process / Output và quy tắc:</b> a,b,c → max.</p><p><b>Test gợi ý:</b> ba bằng; hai max bằng</p><p><b>Hint:</b> Xác định tie behavior.</p></section><section class="practice-card"><div class="practice-title"><h3>14 Divisible 3/5</h3><span>Medium</span></div><p><b>Kiến thức:</b> Modulo/logic</p><p><b>Input / Process / Output và quy tắc:</b> n → cả hai/chỉ 3/chỉ 5/không.</p><p><b>Test gợi ý:</b> 3;5;15;0</p><p><b>Hint:</b> Nhánh cả hai trước.</p></section><section class="practice-card"><div class="practice-title"><h3>15 Factorial</h3><span>Medium</span></div><p><b>Kiến thức:</b> Loop/overflow</p><p><b>Input / Process / Output và quy tắc:</b> n>=0 → n!, 0!=1.</p><p><b>Test gợi ý:</b> 0;1;5;giá trị lớn</p><p><b>Hint:</b> Chọn kiểu và giới hạn.</p></section><section class="practice-card"><div class="practice-title"><h3>16 Digit Sum</h3><span>Medium</span></div><p><b>Kiến thức:</b> Modulo/integer division</p><p><b>Input / Process / Output và quy tắc:</b> n → tổng chữ số.</p><p><b>Test gợi ý:</b> 0;123;0 giữa; âm</p><p><b>Hint:</b> Định nghĩa dấu âm.</p></section><section class="practice-card"><div class="practice-title"><h3>17 Password Retry</h3><span>Medium</span></div><p><b>Kiến thức:</b> Bounded loop</p><p><b>Input / Process / Output và quy tắc:</b> Tối đa 3 lần, success/failure.</p><p><b>Test gợi ý:</b> đúng lần 1/3; sai hết</p><p><b>Hint:</b> Không có lượt thứ tư.</p></section><section class="practice-card"><div class="practice-title"><h3>18 Min/Max Array</h3><span>Medium</span></div><p><b>Kiến thức:</b> Traversal</p><p><b>Input / Process / Output và quy tắc:</b> N values → min/max; N>0.</p><p><b>Test gợi ý:</b> một; bằng nhau; âm</p><p><b>Hint:</b> Init từ item đầu.</p></section><section class="practice-card"><div class="practice-title"><h3>19 Score Stats</h3><span>Medium</span></div><p><b>Kiến thức:</b> Aggregates/threshold</p><p><b>Input / Process / Output và quy tắc:</b> scores → avg,min,max,pass/fail.</p><p><b>Test gợi ý:</b> rỗng; đúng ngưỡng</p><p><b>Hint:</b> Một rule pass.</p></section><section class="practice-card"><div class="practice-title"><h3>20 Linear Search</h3><span>Medium</span></div><p><b>Kiến thức:</b> Index/not found</p><p><b>Input / Process / Output và quy tắc:</b> list,target → vị trí hoặc not-found.</p><p><b>Test gợi ý:</b> đầu/cuối; trùng; rỗng</p><p><b>Hint:</b> Nêu index convention.</p></section><section class="practice-card"><div class="practice-title"><h3>21 Ticket Pricing</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Multiple conditions</p><p><b>Input / Process / Output và quy tắc:</b> age/type → giá theo bảng.</p><p><b>Test gợi ý:</b> mỗi biên; loại lạ</p><p><b>Hint:</b> Khoảng không chồng lấn.</p></section><section class="practice-card"><div class="practice-title"><h3>22 Electricity Bill</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Progressive tiers</p><p><b>Input / Process / Output và quy tắc:</b> kWh → phí theo biểu giá bậc.</p><p><b>Test gợi ý:</b> 0; cuối bậc; vượt 1</p><p><b>Hint:</b> Tính từng phần bậc.</p></section><section class="practice-card"><div class="practice-title"><h3>23 Parking Fee</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Time boundaries</p><p><b>Input / Process / Output và quy tắc:</b> check-in/out → phí.</p><p><b>Test gợi ý:</b> qua ngày; đúng/sau mốc</p><p><b>Hint:</b> Nêu cách làm tròn block.</p></section><section class="practice-card"><div class="practice-title"><h3>24 Number Guessing</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Loop/termination</p><p><b>Input / Process / Output và quy tắc:</b> guesses → cao/thấp/đúng.</p><p><b>Test gợi ý:</b> đúng đầu/cuối; hết lượt</p><p><b>Hint:</b> Phân tách dừng và phản hồi.</p></section><section class="practice-card"><div class="practice-title"><h3>25 Menu Calculator</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Menu/functions</p><p><b>Input / Process / Output và quy tắc:</b> choice,operands → result tới Exit.</p><p><b>Test gợi ý:</b> Exit; chia 0; invalid</p><p><b>Hint:</b> Validate từng phép.</p></section><section class="practice-card"><div class="practice-title"><h3>26 ATM Validator</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Rules/boundary</p><p><b>Input / Process / Output và quy tắc:</b> balance,amount → accept/reject.</p><p><b>Test gợi ý:</b> 0;525k;950k;1m</p><p><b>Hint:</b> Chưa sửa balance.</p></section><section class="practice-card"><div class="practice-title"><h3>27 ATM Menu</h3><span>Challenge</span></div><p><b>Kiến thức:</b> State/loop</p><p><b>Input / Process / Output và quy tắc:</b> withdraw/deposit/check/exit.</p><p><b>Test gợi ý:</b> invalid; exit; không đổi khi fail</p><p><b>Hint:</b> Chỉ commit giao dịch hợp lệ.</p></section><section class="practice-card"><div class="practice-title"><h3>28 Student Statistics</h3><span>Challenge</span></div><p><b>Kiến thức:</b> Collections/aggregates</p><p><b>Input / Process / Output và quy tắc:</b> students → avg/high/pass-fail.</p><p><b>Test gợi ý:</b> rỗng; hòa; not found</p><p><b>Hint:</b> Xử lý rỗng riêng.</p></section><section class="practice-card"><div class="practice-title"><h3>29 Student Search</h3><span>Challenge</span></div><p><b>Kiến thức:</b> String/search</p><p><b>Input / Process / Output và quy tắc:</b> ID/name → record/not-found.</p><p><b>Test gợi ý:</b> ID trùng; tên nhiều từ</p><p><b>Hint:</b> Định nghĩa case sensitive.</p></section><section class="practice-card"><div class="practice-title"><h3>30 Student Management</h3><span>Challenge</span></div><p><b>Kiến thức:</b> CRUD/validation</p><p><b>Input / Process / Output và quy tắc:</b> Add/List/Find/Update/Delete/Stats.</p><p><b>Test gợi ý:</b> ID rỗng/trùng; score ngoài miền</p><p><b>Hint:</b> Xây từng milestone.</p></section></div><h3>Phiếu tự làm</h3><pre><code>Problem / Input / Output / Rules; Ví dụ tính tay; Pseudocode; Predict before run; Tests: normal / boundary / invalid; Hint 1 → Hint 2 → code → explain</code></pre></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="12-final-project-student-management-console">12 - Final Project: Student Management Console</h2>
+<h3 id="goal">Goal</h3>
+<p>Tổng hợp kiến thức khóa học thành một console application có menu và dữ liệu nhiều sinh viên.</p>
+<h3 id="data-t-i-thi-u">Data tối thiểu</h3>
+<ul>
+<li>Student ID</li>
+<li>Name</li>
+<li>Score</li>
+</ul>
+<h3 id="menu">Menu</h3>
+<pre><code class="language-text">1. Add Student
+2. Show Students
+3. Find Student
+4. Update Student
+5. Delete Student
+6. Statistics
+0. Exit</code></pre>
+<h3 id="incremental-milestones">Incremental milestones</h3>
+<h4 id="v1">V1</h4>
+<p>Add / List / Find.</p>
+<h4 id="v2">V2</h4>
+<p>Validate empty ID, duplicate ID và score ngoài phạm vi được quy định.</p>
+<h4 id="v3">V3</h4>
+<p>Update / Delete, gồm trường hợp không tìm thấy ID.</p>
+<h4 id="v4">V4</h4>
+<p>Average score, highest score, pass/fail count.</p>
+<h3 id="required-evidence">Required evidence</h3>
+<ul>
+<li>Requirements/Rules.</li>
+<li>Pseudocode cấp cao.</li>
+<li>Function list.</li>
+<li>C++ hoặc Java final implementation; khuyến khích làm lại bằng ngôn ngữ còn lại.</li>
+<li>Test plan.</li>
+<li>README compile/run.</li>
+<li>Demo script.</li>
+</ul>
+<h3 id="acceptance-tests-g-i">Acceptance tests gợi ý</h3>
+<ul>
+<li>Add student hợp lệ.</li>
+<li>Duplicate ID bị từ chối.</li>
+<li>Find existing/non-existing ID.</li>
+<li>Update/Delete existing/non-existing ID.</li>
+<li>Statistics khi có dữ liệu.</li>
+<li>Empty-list behavior.</li>
+</ul>
+<h3 id="stretch-goals">Stretch goals</h3>
+<p>File persistence, sorting, OOP refactor được đánh dấu Next Course để tránh tăng scope bắt buộc.</p><section class="expanded"><h2>Final project: Student Management theo milestone</h2><p>Mô hình: Student có ID, name, score; collection chứa nhiều student. Không cần database, persistence hay OOP nâng cao cho phiên bản căn bản.</p>
+<h3>Quy tắc dữ liệu</h3><ul><li>ID không rỗng, duy nhất.</li><li>Name không rỗng; cho phép dấu cách.</li><li>Score trong miền được đề quy định; nếu chọn thang 10 thì 0..10.</li><li>Find/update/delete ID không có phải báo not-found và không làm đổi danh sách.</li><li>Statistics list rỗng không chia 0.</li></ul><h3>Milestone</h3><ol><li>V1 Add/List/Find.</li><li>V2 validate empty/duplicate ID và score.</li><li>V3 Update/Delete, test record tồn tại và không tồn tại.</li><li>V4 Average/highest/pass-fail; test empty, one item, tie, ngưỡng.</li></ol><h3>Acceptance tests</h3><ul><li>Add hợp lệ rồi tìm thấy trong List.</li><li>Duplicate bị từ chối và số record không tăng.</li><li>Update sửa đúng một record; Delete làm record biến mất.</li><li>Score min/max nhận; ngoài miền từ chối.</li><li>Statistics empty-list có thông báo, không crash.</li></ul><p>Gợi ý hàm: findStudentIndex, addStudent, updateStudent, deleteStudent, showStatistics. Mỗi hàm một trách nhiệm; test trước khi demo.</p></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section>
+<article class="lesson"><h2 id="13-learning-programming-with-ai">13 - Learning Programming with AI</h2>
+<h3 id="principle">Principle</h3>
+<p>AI là tutor/reviewer/debug assistant, không phải máy cung cấp đáp án để copy.</p>
+<h3 id="prompt-socratic-tutor">Prompt: Socratic tutor</h3>
+<pre><code class="language-text">Tôi đang học lập trình căn bản. Không đưa solution ngay.
+Hãy hỏi tôi Input, Output và Rules trước.
+Sau đó chỉ đưa Hint 1. Nếu tôi vẫn bí mới đưa Hint 2.
+Chỉ đưa solution khi tôi yêu cầu.</code></pre>
+<h3 id="prompt-debug">Prompt: Debug</h3>
+<pre><code class="language-text">Đây là code, input, expected và actual của tôi.
+1. Chỉ ra vùng có khả năng lỗi.
+2. Giải thích nguyên nhân.
+3. Cho một test case chứng minh.
+4. Đề xuất thay đổi tối thiểu.
+5. Không rewrite toàn bộ chương trình nếu không cần.</code></pre>
+<h3 id="prompt-test-review">Prompt: Test review</h3>
+<pre><code class="language-text">Review test cases của tôi. Tìm các normal, invalid và boundary case còn thiếu. Không sửa code.</code></pre>
+<h3 id="prompt-explain-my-code">Prompt: Explain my code</h3>
+<pre><code class="language-text">Hãy hỏi tôi giải thích từng function trước. Sau câu trả lời của tôi, chỉ ra phần hiểu đúng, phần thiếu và cho một câu hỏi kiểm tra tiếp theo.</code></pre>
+<h3 id="ai-safety-for-learning">AI safety for learning</h3>
+<ul>
+<li>Không đưa credentials, source code bí mật hay dữ liệu cá nhân vào công cụ AI không được phép.</li>
+<li>Luôn compile/run để kiểm chứng code AI.</li>
+<li>Với output bất ngờ, quay lại requirement và test thay vì tin lời giải thích tự động.</li>
+</ul>
+<h3 id="graduation-rule">Graduation rule</h3>
+<p>Học viên chỉ được xem là hiểu bài khi có thể giải thích solution mà không cần nhìn câu trả lời AI.</p><section class="expanded"><h2>Dùng AI như tutor, vẫn tự kiểm chứng</h2><p>AI có thể sai. Người học phải hiểu requirement, dự đoán output và xác minh bằng tests. Bắt đầu bằng hint thay vì xin đáp án.</p>
+<h3>Quy trình học cùng AI</h3><ol><li>Tự ghi Input/Output/Rules và ví dụ.</li><li>Yêu cầu AI hỏi gợi mở, chỉ Hint 1.</li><li>Tự viết pseudocode và code.</li><li>Nhờ rà boundary/invalid tests, không rewrite toàn bộ.</li><li>Chạy test, so Expected/Actual, sửa một giả thuyết mỗi lần.</li><li>Giải thích code bằng lời và lưu câu hỏi còn vướng.</li></ol><h3>Prompt debug an toàn</h3><pre><code>Đây là đề, code, input, expected và actual.
+Không rewrite toàn bộ.
+Nêu một test phân biệt, giả thuyết nguyên nhân,
+thay đổi tối thiểu và hỏi tôi một câu kiểm tra hiểu bài.</code></pre><p>Không gửi credentials, dữ liệu cá nhân hoặc source bí mật vào AI không được phép. Chỉ coi bài hoàn thành khi giải thích được lời giải mà không phụ thuộc vào AI.</p></section></article><section class="note-card"><h2>Ghi chú của bạn</h2><span class="print-lines"></span></section><footer class="footer">Hết tài liệu · Khóa học lập trình căn bản</footer></div></body></html>

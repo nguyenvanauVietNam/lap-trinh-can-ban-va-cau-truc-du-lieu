@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1769aa"><title>01 - Foundations &amp; Development Environment | Lập trình căn bản</title><link rel="stylesheet" href="../styles.css"><script defer src="../notes.js"></script><link rel="stylesheet" href="../../practice.css"><script defer src="../../practice-data.js"></script><script defer src="../../practice.js"></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html">← Lập trình căn bản</a><div class="top-actions no-print"><a class="button" href="../../../index.html">Trang tổng hợp</a><button data-export-notes>Xuất ghi chú</button><label class="button">Nhập ghi chú<input class="hidden" type="file" accept="application/json,.json" data-import-notes></label><button onclick="window.print()">In bài này</button></div></header>
+<main><article class="lesson"><h2 id="01-foundations-development-environment">01 - Foundations &amp; Development Environment</h2>
+<h3 id="learning-objectives">Learning objectives</h3>
+<ul>
+<li>Phân biệt source code, compiler, runtime và executable/class.</li>
+<li>Mô tả Input -&gt; Process -&gt; Output.</li>
+<li>Tạo và chạy Hello World bằng C++ và Java.</li>
+<li>Nhận biết compiler error cơ bản.</li>
+</ul>
+<h3 id="concept">Concept</h3>
+<p>Máy tính không hiểu trực tiếp ý định của người viết chương trình. Ta biểu diễn chỉ thị bằng source code, sau đó compiler/runtime giúp hệ thống thực thi.</p>
+<p>C++ cơ bản: source <code>.cpp</code> -&gt; compiler -&gt; executable.</p>
+<p>Java cơ bản: source <code>.java</code> -&gt; <code>javac</code> -&gt; bytecode <code>.class</code> -&gt; JVM.</p>
+<h3 id="setup-xu-t">Setup đề xuất</h3>
+<ul>
+<li>Editor: Visual Studio Code hoặc IntelliJ IDEA Community cho Java.</li>
+<li>C++: GCC/G++ hoặc compiler tương đương.</li>
+<li>Java: JDK.</li>
+<li>Terminal dùng để kiểm tra compile/run thay vì chỉ phụ thuộc nút Run của IDE.</li>
+</ul>
+<h3 id="first-commands">First commands</h3>
+<p>C++:</p>
+<pre><code class="language-bash">g++ main.cpp -o main
+./main</code></pre>
+<p>Java:</p>
+<pre><code class="language-bash">javac Main.java
+java Main</code></pre>
+<div data-foundation-practice="01"></div>
+<h3 id="practice">Practice</h3>
+<h4 id="p01-hello-world">P01 Hello World</h4>
+<p>Tạo chương trình in <code>Hello, Programmer!</code> bằng cả hai ngôn ngữ.</p>
+<h4 id="p02-personal-introduction">P02 Personal introduction</h4>
+<p>In tên, thành phố và mục tiêu học lập trình trên 3 dòng.</p>
+<h4 id="p03-break-me-fix-me">P03 Break me, fix me</h4>
+<p>Chủ động xóa <code>;</code>, sai tên biến hoặc sai dấu ngoặc. Compile; đọc error; ghi dòng lỗi; sửa; compile lại.</p>
+<h4 id="p04-input-output">P04 Input -&gt; Output</h4>
+<p>Nhập tên và năm sinh, in câu chào cùng năm sinh.</p>
+<h4 id="challenge">Challenge</h4>
+<p>Không dùng nút Run của IDE. Tự compile và run từ terminal.</p>
+<h3 id="self-check">Self-check</h3>
+<ul>
+<li>Tôi giải thích được compile khác run thế nào.</li>
+<li>Tôi biết file source của C++ và Java.</li>
+<li>Tôi có thể đọc vị trí dòng lỗi từ compiler message.</li>
+</ul><section class="expanded"><h2>Nền tảng: từ yêu cầu đến chương trình chạy</h2><p>Source code là chỉ dẫn người viết. Compiler kiểm tra và dịch code; runtime cung cấp môi trường thực thi. Compile thành công không đồng nghĩa kết quả đúng: hãy chạy với input đã chọn và so với expected output.</p>
+<div class="concept-flow"><span>Đề bài</span><b>→</b><span>Phân tích</span><b>→</b><span>Code</span><b>→</b><span>Compile</span><b>→</b><span>Run</span><b>→</b><span>Output</span></div>
+<h3>C++ và Java khác nhau ở bước thực thi</h3><p>C++ thường tạo executable phù hợp với hệ điều hành/kiến trúc. Java biên dịch thành bytecode rồi chạy trên JVM. Terminal giúp thấy rõ lệnh và thông báo lỗi; IDE/editor là lựa chọn của người học, không phải điều kiện để đọc khóa học.</p>
+<pre><code>g++ main.cpp -o main
+./main       # Linux/macOS; Windows thường dùng main.exe
+
+javac Main.java
+java Main</code></pre><p>Đọc lệnh theo thứ tự: compiler nhận file nguồn, báo lỗi nếu có; nếu compile thành công thì lệnh run khởi động chương trình. Tên file/class Java cần khớp quy tắc tên class public.</p>
+<h3>Thực hành phân tích</h3><section class="practice-card"><div class="practice-title"><h3>P01 · Hello World</h3><span>Easy · 10 phút</span></div><p><b>Kiến thức:</b> Cấu trúc chương trình, output.</p><p><b>Input / Process / Output và quy tắc:</b> Input không có; in chính xác một dòng Hello, Programmer!.</p><p><b>Test gợi ý:</b> Đúng hoa/thường; không dòng debug thừa.</p><p><b>Hint:</b> Ghi output chính xác trước khi chạy.</p></section><section class="practice-card"><div class="practice-title"><h3>P02 · Personal Introduction</h3><span>Easy · 15 phút</span></div><p><b>Kiến thức:</b> String và nhiều lệnh output.</p><p><b>Input / Process / Output và quy tắc:</b> Input có thể cố định; output gồm tên, thành phố, mục tiêu trên ba dòng.</p><p><b>Test gợi ý:</b> Tên nhiều từ; chuỗi rỗng nếu cho phép nhập.</p><p><b>Hint:</b> Tách ba trường và định dạng trước.</p></section><section class="practice-card"><div class="practice-title"><h3>P03 · Break me, fix me</h3><span>Medium · 20 phút</span></div><p><b>Kiến thức:</b> Compile error và cách đọc diagnostics.</p><p><b>Input / Process / Output và quy tắc:</b> Mỗi lần cố ý tạo đúng một lỗi; sửa để biên dịch rồi chạy lại.</p><p><b>Test gợi ý:</b> Thiếu dấu chấm phẩy, sai tên, thiếu ngoặc; mỗi loại một lượt.</p><p><b>Hint:</b> Đọc dòng compiler đầu tiên chỉ ra, xem thêm dòng trước đó.</p></section><section class="practice-card"><div class="practice-title"><h3>P04 · Input → Output</h3><span>Medium · 20 phút</span></div><p><b>Kiến thức:</b> Console input và kiểu dữ liệu.</p><p><b>Input / Process / Output và quy tắc:</b> Nhập tên/năm sinh; in lời chào có dữ liệu tương ứng.</p><p><b>Test gợi ý:</b> Tên có dấu cách; năm hiện tại; năm sinh tương lai.</p><p><b>Hint:</b> Xác định loại dữ liệu của từng input.</p></section><h3>Tự kiểm</h3><ul><li>Giải thích được compile khác run.</li><li>Dự đoán output trước khi chạy.</li><li>Tái hiện và sửa được một lỗi compiler.</li></ul></section></article><section class="note-card" data-note-id="01-foundations-environment"><h2>Ghi chú của bạn</h2><p class="muted">Ghi chú được lưu cục bộ trên trình duyệt của máy này. Muốn mang sang máy khác, chọn “Xuất ghi chú” để tải file JSON; tại máy mới chọn “Nhập ghi chú”.</p><textarea aria-label="Ghi chú bài học" placeholder="Ghi lại điều bạn hiểu, câu hỏi hoặc ví dụ của riêng bạn…"></textarea><div class="note-tools no-print"><button class="primary" data-save>Lưu ghi chú</button><button data-clear>Xóa ghi chú</button><span class="save-state" aria-live="polite"></span></div><div class="print-lines" aria-hidden="true"></div></section>
+<nav class="lesson-nav no-print" aria-label="Điều hướng bài học"><a class="button" href="../index.html">← Trang khóa học</a><a class="button primary" href="lesson-02-variables-input-output.html">Bài tiếp theo →</a></nav></main><footer class="footer">Khóa tự học lập trình căn bản · HTML/CSS thuần · hoạt động ngoại tuyến</footer></div></body></html>

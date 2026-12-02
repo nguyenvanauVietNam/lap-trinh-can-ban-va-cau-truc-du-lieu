@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#1769aa"><title>02 - Input, Output, Variables &amp; Data Types | Lập trình căn bản</title><link rel="stylesheet" href="../styles.css"><script defer src="../notes.js"></script><link rel="stylesheet" href="../../practice.css"><script defer src="../../practice-data.js"></script><script defer src="../../practice.js"></script></head>
+<body><div class="shell"><header class="topbar"><a class="brand" href="../index.html">← Lập trình căn bản</a><div class="top-actions no-print"><a class="button" href="../../../index.html">Trang tổng hợp</a><button data-export-notes>Xuất ghi chú</button><label class="button">Nhập ghi chú<input class="hidden" type="file" accept="application/json,.json" data-import-notes></label><button onclick="window.print()">In bài này</button></div></header>
+<main><article class="lesson"><h2 id="02-input-output-variables-data-types">02 - Input, Output, Variables &amp; Data Types</h2>
+<h3 id="objectives">Objectives</h3>
+<ul>
+<li>Khai báo, khởi tạo và thay đổi biến.</li>
+<li>Chọn kiểu dữ liệu phù hợp.</li>
+<li>Nhập/xuất dữ liệu console.</li>
+<li>Hiểu scope và type conversion ở mức cơ bản.</li>
+</ul>
+<h3 id="core-concepts">Core concepts</h3>
+<p>Variable là vùng nhớ có tên dùng lưu giá trị. Phân biệt declaration, initialization và assignment.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Concept</th>
+<th>C++</th>
+<th>Java</th>
+</tr></thead><tbody>
+<tr><td>integer</td><td>int</td><td>int</td></tr>
+<tr><td>large integer</td><td>long long</td><td>long</td></tr>
+<tr><td>decimal</td><td>double</td><td>double</td></tr>
+<tr><td>boolean</td><td>bool</td><td>boolean</td></tr>
+<tr><td>character</td><td>char</td><td>char</td></tr>
+<tr><td>text</td><td>string</td><td>String</td></tr>
+</tbody></table></div>
+<h3 id="worked-example">Worked example</h3>
+<p>Bài toán: nhập chiều dài và rộng, tính diện tích.</p>
+<p>IPO:</p>
+<ul>
+<li>Input: length, width</li>
+<li>Process: area = length * width</li>
+<li>Output: area</li>
+</ul>
+<div data-foundation-practice="02"></div>
+<h3 id="practice">Practice</h3>
+<ol>
+<li>Age Calculator: năm hiện tại - năm sinh.</li>
+<li>Rectangle: diện tích + chu vi.</li>
+<li>Celsius -&gt; Fahrenheit: <code>F = C * 9 / 5 + 32</code>.</li>
+<li>BMI: <code>weight / (height * height)</code>.</li>
+<li>Coffee Bill: quantity * unitPrice.</li>
+<li>Time Converter: tổng giây -&gt; giờ/phút/giây.</li>
+</ol>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Integer division làm mất phần thập phân.</li>
+<li>Dùng biến trước khi có giá trị hợp lệ.</li>
+<li>Nhầm <code>=</code> với ý nghĩa so sánh.</li>
+<li>Input kiểu số nhưng người dùng nhập text.</li>
+</ul>
+<h3 id="challenge">Challenge</h3>
+<p>Tính tổng hóa đơn gồm giá, số lượng và phần trăm giảm giá. In subtotal, discount và final total.</p><section class="expanded"><h2>Biến và kiểu dữ liệu: chọn theo miền giá trị</h2><p>Biến là tên gắn với giá trị có kiểu. Declaration tạo biến; initialization gán ban đầu; assignment cập nhật. Khởi tạo biến trước khi đọc để tránh dùng giá trị không xác định trong C++ hoặc biến cục bộ chưa được gán trong Java.</p>
+<h3>Kích thước kiểu nguyên thủy Java</h3><div class="table-wrap"><table><thead><tr><th>Kiểu</th><th>Kích thước</th><th>Miền / độ chính xác</th><th>Ví dụ</th></tr></thead><tbody>
+<tr><td>byte</td><td>1 byte</td><td>-128..127</td><td>integer nhỏ</td></tr><tr><td>short</td><td>2 byte</td><td>-32,768..32,767</td><td>integer vừa</td></tr><tr><td>int</td><td>4 byte</td><td>-2,147,483,648..2,147,483,647</td><td>đếm, tuổi</td></tr><tr><td>long</td><td>8 byte</td><td>khoảng ±9.22×10¹⁸</td><td>số nguyên lớn; literal thêm L</td></tr><tr><td>float</td><td>4 byte</td><td>IEEE 754 binary32, khoảng 6–7 chữ số có nghĩa; giá trị dương nhỏ nhất cỡ 1.4×10⁻⁴⁵, lớn nhất cỡ 3.4×10³⁸</td><td>đo lường xấp xỉ; hậu tố f</td></tr><tr><td>double</td><td>8 byte</td><td>IEEE 754 binary64, khoảng 15–16 chữ số có nghĩa; cỡ 4.9×10⁻³²⁴ đến 1.8×10³⁰⁸</td><td>số thực thường dùng</td></tr><tr><td>char</td><td>2 byte</td><td>UTF-16 code unit, 0..65,535</td><td>một code unit; ký tự Unicode đôi khi cần 2</td></tr><tr><td>boolean</td><td>Không quy định số byte cụ thể</td><td>true / false</td><td>điều kiện</td></tr></tbody></table></div>
+<h3>Kích thước C++: phổ biến nhưng không cố định</h3><div class="table-wrap"><table><thead><tr><th>Kiểu</th><th>Thường gặp</th><th>Bảo đảm / lưu ý</th></tr></thead><tbody><tr><td>char</td><td>1 byte</td><td>sizeof(char)=1; một byte C++ có ít nhất 8 bit.</td></tr><tr><td>short</td><td>2 byte</td><td>Ít nhất 16 bit.</td></tr><tr><td>int</td><td>4 byte</td><td>Ít nhất 16 bit; thường 32 bit.</td></tr><tr><td>long</td><td>Windows 64-bit thường 4; Unix 64-bit thường 8</td><td>Ít nhất 32 bit; phụ thuộc ABI/compiler.</td></tr><tr><td>long long</td><td>8 byte</td><td>Ít nhất 64 bit.</td></tr><tr><td>unsigned int</td><td>Thường 4 byte</td><td>Không âm; khi rộng 32 bit thì 0..4,294,967,295.</td></tr><tr><td>float/double</td><td>4/8 byte</td><td>Thường theo IEEE 754, nhưng kiểm tra implementation khi cần.</td></tr><tr><td>bool</td><td>Thường 1 byte</td><td>Kích thước implementation-defined.</td></tr><tr><td>std::string</td><td>Không có số byte cố định</td><td>Object và buffer ký tự là hai phần; phụ thuộc thư viện/kích thước nội dung.</td></tr></tbody></table></div>
+<p>Kích thước các kiểu C++ được implementation quy định trong giới hạn chuẩn. Dùng <code>sizeof(T)</code> để xem kích thước object và <code>std::numeric_limits&lt;T&gt;</code> để xem miền giá trị trên compiler hiện tại. Kiểu <code>unsigned</code> loại bỏ số âm; kiểu có độ rộng cố định trong <code>&lt;cstdint&gt;</code> dùng khi header đó cung cấp kiểu tương ứng. Java quy định độ rộng primitive; không có <code>sizeof</code> tổng quát cho object, và kích thước String phụ thuộc JVM/runtime.</p>
+<h3>Đo kích thước và miền giá trị bằng code</h3><pre><code>// C++: chạy trên compiler của bạn để xem kết quả thực tế
+#include &lt;climits&gt;
+#include &lt;iostream&gt;
+#include &lt;limits&gt;
+int main() {
+    std::cout &lt;&lt; "int: " &lt;&lt; sizeof(int) &lt;&lt; " bytes, "
+              &lt;&lt; sizeof(int) * CHAR_BIT &lt;&lt; " bits\n";
+    std::cout &lt;&lt; "int range: " &lt;&lt; std::numeric_limits&lt;int&gt;::min()
+              &lt;&lt; ".." &lt;&lt; std::numeric_limits&lt;int&gt;::max() &lt;&lt; '\n';
+}
+
+// Java: độ rộng primitive do ngôn ngữ quy định
+class Main {
+    public static void main(String[] args) {
+        int count = 12;
+        long population = 8_000_000_000L;
+        double height = 1.72;
+        boolean passed = true;
+        char initial = 'A';
+        String name = "An Nguyen";
+    }
+}</code></pre>
+<h3>Chọn kiểu và sai số</h3><ul><li>Chọn kiểu đủ miền giá trị; phép tính cũng phải đủ miền, không chỉ biến đầu ra.</li><li>Phép chia số nguyên có thể bỏ phần lẻ; dùng double khi cần phần thập phân.</li><li>Số thực nhị phân có sai số làm tròn; không dùng double cho tiền cần chính xác tuyệt đối.</li><li>C++ std::string và Java String không phải kiểu primitive có kích thước cố định.</li><li>char Java là một UTF-16 code unit; không luôn đồng nghĩa một ký tự người dùng nhìn thấy.</li></ul><h3>Bài tập có phân tích IPO</h3><section class="practice-card"><div class="practice-title"><h3>Age Calculator</h3><span>Easy</span></div><p><b>Kiến thức:</b> Số nguyên, trừ và phạm vi.</p><p><b>Input / Process / Output và quy tắc:</b> Input: năm hiện tại/năm sinh. Process: hiệu hai năm. Output: tuổi theo năm; chưa xét ngày tháng sinh.</p><p><b>Test gợi ý:</b> Cùng năm; năm sinh tương lai; năm xa.</p><p><b>Hint:</b> Nêu quy ước tuổi xấp xỉ theo năm.</p></section><section class="practice-card"><div class="practice-title"><h3>Rectangle</h3><span>Easy</span></div><p><b>Kiến thức:</b> Phép nhân/cộng, đơn vị, kiểu số.</p><p><b>Input / Process / Output và quy tắc:</b> Input: length,width dương. Process: area=l×w, perimeter=2(l+w). Output: diện tích và chu vi.</p><p><b>Test gợi ý:</b> Hình vuông; cạnh thập phân; zero/âm.</p><p><b>Hint:</b> Không trộn đơn vị diện tích và độ dài.</p></section><section class="practice-card"><div class="practice-title"><h3>Celsius → Fahrenheit</h3><span>Easy</span></div><p><b>Kiến thức:</b> Biểu thức và số thực.</p><p><b>Input / Process / Output và quy tắc:</b> F=C×9/5+32.</p><p><b>Test gợi ý:</b> 0°C;100°C;-40°C; số lẻ.</p><p><b>Hint:</b> Tránh chia nguyên ở 9/5.</p></section><section class="practice-card"><div class="practice-title"><h3>BMI</h3><span>Medium</span></div><p><b>Kiến thức:</b> Số thực, validation và công thức.</p><p><b>Input / Process / Output và quy tắc:</b> kg,m; BMI=kg/(m×m); chiều cao phải dương.</p><p><b>Test gợi ý:</b> height=0/âm; weight=0; BMI thập phân.</p><p><b>Hint:</b> Validate trước khi chia.</p></section><section class="practice-card"><div class="practice-title"><h3>Coffee Bill</h3><span>Medium</span></div><p><b>Kiến thức:</b> Số lượng, đơn giá, discount.</p><p><b>Input / Process / Output và quy tắc:</b> subtotal=quantity×unit price; final=subtotal-discount.</p><p><b>Test gợi ý:</b> quantity=0; discount 0%,100%, ngoài miền.</p><p><b>Hint:</b> Nêu quy tắc phần trăm và làm tròn.</p></section><section class="practice-card"><div class="practice-title"><h3>Time Converter</h3><span>Medium</span></div><p><b>Kiến thức:</b> Chia nguyên và modulo.</p><p><b>Input / Process / Output và quy tắc:</b> Input tổng giây không âm; output giờ/phút/giây.</p><p><b>Test gợi ý:</b> 0;59;60;3599;3600.</p><p><b>Hint:</b> Dùng thương và số dư theo từng đơn vị.</p></section><p class='source-note'>Nguồn đặc tả: <a href='https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html'>Java Language Specification §4</a>; <a href='https://eel.is/c++draft/basic.fundamental'>C++ fundamental types</a>; <a href='https://eel.is/c++draft/expr.unary'>C++ sizeof</a>. Kích thước C++ trong cột “thường gặp” không phải bảo đảm cho mọi máy.</p></section></article><section class="note-card" data-note-id="02-variables-input-output"><h2>Ghi chú của bạn</h2><p class="muted">Ghi chú được lưu cục bộ trên trình duyệt của máy này. Muốn mang sang máy khác, chọn “Xuất ghi chú” để tải file JSON; tại máy mới chọn “Nhập ghi chú”.</p><textarea aria-label="Ghi chú bài học" placeholder="Ghi lại điều bạn hiểu, câu hỏi hoặc ví dụ của riêng bạn…"></textarea><div class="note-tools no-print"><button class="primary" data-save>Lưu ghi chú</button><button data-clear>Xóa ghi chú</button><span class="save-state" aria-live="polite"></span></div><div class="print-lines" aria-hidden="true"></div></section>
+<nav class="lesson-nav no-print" aria-label="Điều hướng bài học"><a class="button" href="lesson-01-foundations-environment.html">← 01 - Foundations &amp; Development Environment</a><a class="button primary" href="lesson-03-operators-conditions.html">Bài tiếp theo →</a></nav></main><footer class="footer">Khóa tự học lập trình căn bản · HTML/CSS thuần · hoạt động ngoại tuyến</footer></div></body></html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tự học cấu trúc dữ liệu qua sơ đồ, ví dụ C/C++, C#, Java và Python, bài tập có gợi ý và dự án thực hành.">
+  <meta name="theme-color" content="#f3f9f5">
+  <title>Cấu trúc dữ liệu · Lập trình căn bản</title>
+  <link rel="stylesheet" href="course.css">
+  <link rel="stylesheet" href="../practice.css">
+  <script defer src="examples.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="../practice-data.js"></script>
+  <script defer src="../practice.js"></script>
+  <script defer src="course.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">[ ]</span> Trang tổng hợp</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#lo-trinh">Lộ trình</a>
+        <a href="#chuyen-de">Chuyên đề</a>
+        <a href="#du-an">Dự án</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Khóa tự học lập trình</p>
+        <h1 id="title">Cấu trúc<br>dữ liệu<span>.</span></h1>
+        <p class="hero-description">Từ mảng, ngăn xếp đến cây và đồ thị. Quan sát từng thao tác, dự đoán kết quả rồi tự viết mã để chọn cấu trúc phù hợp cho bài toán.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#lo-trinh">Khám phá lộ trình</a>
+          <a class="button secondary" href="../lap-trinh-can-ban/index.html">Ôn lập trình căn bản</a>
+        </div>
+        <ul class="language-list" aria-label="Ngôn ngữ ví dụ">
+          <li>C/C++</li><li>C#</li><li>Java</li><li>Python</li>
+        </ul>
+      </div>
+      <div class="lab" aria-labelledby="lab-title">
+        <div class="lab-head">
+          <span class="lab-icon" aria-hidden="true">▦</span>
+          <div><p class="eyebrow">Thử trực tiếp</p><h2 id="lab-title">Ngăn xếp và hàng đợi</h2></div>
+        </div>
+        <div class="lab-controls" role="group" aria-label="Chọn cấu trúc">
+          <button type="button" data-mode="stack" aria-pressed="true">Stack</button>
+          <button type="button" data-mode="queue" aria-pressed="false">Queue</button>
+        </div>
+        <div class="lab-stage">
+          <span class="stage-label" id="lab-rule">LIFO · Vào sau, ra trước</span>
+          <div class="data-blocks" id="lab-blocks" role="list" aria-label="Các phần tử hiện có">
+            <span class="data-block" role="listitem">12</span><span class="data-block" role="listitem">7</span><span class="data-block current" role="listitem">25</span>
+          </div>
+          <p id="lab-status" aria-live="polite">Ô viền đậm là phần tử sẽ lấy ra trước.</p>
+        </div>
+        <div class="lab-actions">
+          <button type="button" class="button primary" id="lab-add">Thêm phần tử</button>
+          <button type="button" class="button secondary" id="lab-remove">Lấy ra</button>
+          <button type="button" class="reset" id="lab-reset">Đặt lại</button>
+        </div>
+      </div>
+    </section>
+    <section class="roadmap" id="lo-trinh">
+      <div class="wrap">
+        <div class="section-intro">
+          <div><p class="eyebrow">Tổng quan</p><h2>Lộ trình 8 mô-đun</h2></div>
+          <p>Biết biến, vòng lặp, hàm và mảng là đủ để bắt đầu. Khi học danh sách liên kết và cây, hãy ôn thêm đối tượng, tham chiếu hoặc con trỏ.</p>
+        </div>
+        <ol class="roadmap-grid" id="roadmap-grid">
+          <li><a href="#big-o"><span>01</span><strong>Nền tảng và Big-O</strong><small>Ước lượng số bước và bộ nhớ</small></a></li>
+          <li><a href="#array-list"><span>02</span><strong>Mảng và danh sách liên kết</strong><small>Truy cập theo chỉ số, chèn và xóa</small></a></li>
+          <li><a href="#stack-queue"><span>03</span><strong>Stack và Queue</strong><small>Phân biệt thứ tự xử lý</small></a></li>
+          <li><a href="#hash"><span>04</span><strong>Bảng băm</strong><small>Tra cứu theo khóa và xử lý va chạm</small></a></li>
+          <li><a href="#tree"><span>05</span><strong>Cây và BST</strong><small>Duyệt cây và tìm kiếm có thứ tự</small></a></li>
+          <li><a href="#heap-graph"><span>06</span><strong>Heap và đồ thị</strong><small>Ưu tiên tác vụ và tìm đường</small></a></li>
+          <li><a href="#sort-search"><span>07</span><strong>Sắp xếp và tìm kiếm</strong><small>Đọc điều kiện và phân tích đánh đổi</small></a></li>
+          <li><a href="#du-an"><span>08</span><strong>Thực hành và dự án</strong><small>Ghép cấu trúc cho một bài toán</small></a></li>
+        </ol>
+      </div>
+    </section>
+    <section class="wrap study" id="chuyen-de">
+      <div class="section-intro">
+        <div><p class="eyebrow">Học và thực hành</p><h2>Chuyên đề</h2></div>
+        <p>Vẽ trạng thái dữ liệu, dự đoán đầu ra, rồi chạy ví dụ bằng ngôn ngữ bạn đang học. Thử bài nâng cao trước khi mở gợi ý.</p>
+      </div>
+      <details class="run-guide">
+        <summary>Cách chạy các ví dụ</summary>
+        <ul>
+          <li><strong>C/C++</strong> · Lưu cùng đoạn mã thành <code>main.c</code> hoặc <code>main.cpp</code>. Biên dịch bằng <code>gcc -std=c11 main.c -o demo</code> hoặc <code>g++ -std=c++17 main.cpp -o demo</code>, rồi chạy <code>./demo</code> (<code>.\demo.exe</code> trên Windows).</li>
+          <li><strong>C#</strong> · Tạo dự án console với <code>dotnet new console</code>, thay nội dung <code>Program.cs</code> rồi dùng <code>dotnet run</code>. Ví dụ hàng đợi ưu tiên cần .NET 6 trở lên.</li>
+          <li><strong>Java</strong> · Lưu thành <code>Main.java</code>, rồi chạy <code>javac Main.java</code> và <code>java Main</code>.</li>
+          <li><strong>Python</strong> · Lưu thành <code>main.py</code> và chạy <code>python main.py</code> bằng Python 3.</li>
+        </ul>
+      </details>
+      <div class="study-layout">
+        <nav class="lesson-nav" aria-label="Mục lục chuyên đề">
+          <a href="#big-o">Nền tảng và Big-O</a>
+          <a href="#array-list">Mảng và danh sách liên kết</a>
+          <a href="#stack-queue">Stack và Queue</a>
+          <a href="#hash">Bảng băm</a>
+          <a href="#tree">Cây và BST</a>
+          <a href="#heap-graph">Heap và đồ thị</a>
+          <a href="#sort-search">Sắp xếp và tìm kiếm</a>
+          <a href="#du-an">Thực hành và dự án</a>
+        </nav>
+        <div id="lesson-list">
+          <noscript><p>Hãy bật JavaScript để mở nội dung chuyên đề và chuyển ngôn ngữ ví dụ. Bạn vẫn có thể tải slide ở cuối trang.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <div><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">[ ]</span> Trang tổng hợp</a><p>Bài học được phát triển từ bộ tài liệu trong thư mục <code>docs</code>.</p></div>
+      <div><a href="../Khoa_hoc_Cau_truc_du_lieu.pptx" download>Tải slide Cấu trúc dữ liệu</a><a href="../lap-trinh-can-ban/lessons/lesson-06-arrays-strings.html">Ôn mảng và chuỗi</a><a href="../lap-trinh-can-ban/lessons/lesson-08-debugging-testing.html">Ôn kiểm thử và gỡ lỗi</a></div>
+    </div>
+  </footer>
+</body>
+</html>
